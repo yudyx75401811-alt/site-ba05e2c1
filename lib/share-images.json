@@ -1,1 +1,8 @@
-{}
+{
+  "/images/ridge-dawn.png": {
+    "src": "/images/derived/share/ridge-dawn.6fd97c2d.1200x630.jpg",
+    "width": 1200,
+    "height": 630,
+    "sha": "6fd97c2d4d28b21692b169ae26fffc6201194f7e61c865dc64f4011d0407c4c1"
+  }
+}

@@ -1,0 +1,240 @@
+/* ============================================================
+   徒步时间计算器 —— 内页样式（关于 / 联系 / 法律文档）
+   与 site-styles.css 共用同一套变量。
+   ============================================================ */
+.page-head {
+  background: var(--surface);
+  padding-block: clamp(28px, 4vw, 52px);
+}
+.page-head-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: stretch;
+}
+.page-head-copy {
+  align-self: center;
+}
+.page-head-copy h1 {
+  margin: 0;
+  font-size: clamp(28px, 3vw, 40px);
+}
+.page-head-photo {
+  margin: 0;
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  min-height: 240px;
+}
+.page-head-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.page-head-photo figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text);
+  background: linear-gradient(to bottom, rgba(10, 26, 21, 0), rgba(10, 26, 21, 0.82));
+}
+.sec-lead {
+  font-size: 16.5px;
+}
+.duo-prose {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.prose-col {
+  min-width: 0;
+}
+.about-cta {
+  margin-top: 18px;
+}
+
+/* 联系页 */
+.contact-head {
+  padding-block: clamp(28px, 4vw, 48px) clamp(40px, 5vw, 64px);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-areas:
+    "title form"
+    "info form"
+    "after after";
+  gap: clamp(20px, 3vw, 40px) clamp(24px, 4vw, 56px);
+}
+.contact-title {
+  grid-area: title;
+}
+.contact-title h1 {
+  margin: 0 0 12px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+.contact-cta {
+  margin: 2px 0 8px;
+  display: inline-flex;
+}
+.contact-info-col {
+  grid-area: info;
+}
+.contact-form-col {
+  grid-area: form;
+  min-width: 0;
+}
+.contact-after {
+  grid-area: after;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 56px);
+  padding-top: clamp(20px, 3vw, 32px);
+}
+.contact-cards {
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.form-card {
+  background: var(--well);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  padding: clamp(18px, 2.4vw, 26px);
+}
+.form-title {
+  margin: 0 0 16px;
+  font-size: 19px;
+}
+.f-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.f-row label {
+  font-size: 14px;
+  color: var(--text);
+}
+.f-row input,
+.f-row textarea {
+  appearance: none;
+  background: var(--input);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  color: var(--text);
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  min-height: 44px;
+}
+.f-row textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+.f-row input:hover,
+.f-row textarea:hover {
+  border-color: var(--text);
+}
+.f-row input:focus-visible,
+.f-row textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.contact-send {
+  width: 100%;
+  justify-content: center;
+  margin-top: 4px;
+}
+.contact-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.contact-status {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--text);
+  min-height: 1.2em;
+}
+
+/* 法律文档页（隐私 / 条款） */
+.doc-col {
+  max-width: 720px;
+  margin-inline: auto;
+  padding-block: clamp(36px, 5vw, 64px) clamp(56px, 7vw, 88px);
+}
+.doc-h1 {
+  margin: 0 0 14px;
+  font-size: clamp(28px, 3vw, 38px);
+}
+.doc-lead {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 0;
+}
+.doc-sec {
+  margin-top: clamp(30px, 4vw, 46px);
+}
+.doc-sec h2 {
+  margin: 0 0 10px;
+  font-size: 21px;
+}
+.doc-body {
+  color: var(--muted);
+  font-size: 15.5px;
+  line-height: 1.9;
+}
+.doc-body p {
+  margin: 0 0 10px;
+}
+.doc-body p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "form"
+      "info"
+      "after";
+  }
+  .contact-after {
+    grid-template-columns: 1fr;
+  }
+  .duo-prose {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .page-head-grid {
+    grid-template-columns: 1fr;
+  }
+  .page-head-photo {
+    min-height: 200px;
+  }
+}
+
+/* ---------- 质检修正 ---------- */
+/* 正文里的链接必须可辨认（axe link-in-text-block）：全部加下划线 */
+main :is(p, li, figcaption) a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* 图注：整块实底夜色，而不是只靠渐变底部保证对比 */
+.page-head-photo figcaption {
+  background: rgba(10, 26, 21, 0.78);
+}
+/* 可点区域：页眉/页脚链接加高到舒适点击尺寸（≥44px） */
+.site-nav a {
+  padding-block: 13px;
+}
+.site-footer :is(a, button) {
+  padding-block: 11px;
+  display: inline-block;
+}

@@ -161,6 +161,14 @@
   {
     "label": "徒步时间计算器",
     "href": "/"
+  },
+  {
+    "label": "关于本站",
+    "href": "/about/"
+  },
+  {
+    "label": "联系我们",
+    "href": "/contact/"
   }
 ],
   "navGroups": [],

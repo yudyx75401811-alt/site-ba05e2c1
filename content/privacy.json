@@ -1,39 +1,40 @@
 {
-  "title": "徒步时间计算器 — 隐私政策",
-  "description": "徒步时间计算器的隐私说明：计算在浏览器本地完成，输入不上传；本站收集哪些信息、如何处理留言数据。",
+  "title": "隐私政策 — 徒步时间计算器",
+  "description": "徒步时间计算器 的隐私政策：数据实践、承诺与联系方式。",
   "h1": "隐私政策",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "返回徒步时间计算器",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "本页说明 徒步时间计算器 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
+  "ctas": [],
   "sections": [
     {
-      "id": "calculation-local",
-      "title": "计算是本地的",
-      "body": "你填入的距离、爬升、配速等数字只在你的浏览器里参与计算，不会上传到服务器，也不会被保存。关掉页面，它们就没了。"
+      "id": "aggregate-cookieless-analytics-disclosure",
+      "title": "Cookie 与追踪",
+      "body": "本站不使用非必要 Cookie，因此无需 Cookie 同意横幅。如未来引入分析或广告 Cookie，将先行更新本政策并按所述机制征求同意。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "what-we-collect",
-      "title": "我们收集什么",
-      "body": "通过联系表单留言时，表单内容会提交给站长用于处理你的问题。服务器会像所有网站一样留下基本的访问日志（如请求时间与页面地址），用于维持站点运行。"
+      "id": "no-third-party-processors-no-cross-border-transf",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：first party：usage；first party (client-side only)：none。除此之外，数据不会提供给其他任何一方。"
     },
     {
-      "id": "no-sale",
-      "title": "不卖数据",
-      "body": "本站不出售、不共享你的留言内容，也不做广告投放。想删除之前的留言，在联系页表单说明即可。"
+      "id": "contact-email",
+      "title": "联系方式",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+    },
+    {
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：usage（来源：server；用途：aggregate cookieless page/interaction counts, no identifier, no device storage；保留：owner-set analytics window, recommend 12 months；处理方：first party；法律依据：not_applicable (anonymous aggregate data, PIPL anonymous-information exemption)）；none（来源：browser；用途：route inputs (distance/ascent/descent/pace/pack/rest/start time) computed in browser memory, never transmitted or stored；保留：zero retention, discarded on page unload；处理方：first party (client-side only)；法律依据：not_applicable）。超出所述范围的个人数据不会被收集。"
+    },
+    {
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "隐私政策",
-    "publisher": {
-      "@type": "Organization",
-      "name": "徒步时间计算器"
-    }
+    "dateModified": "2026-11-28"
   }
 }

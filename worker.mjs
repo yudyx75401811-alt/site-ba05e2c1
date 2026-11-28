@@ -110,10 +110,104 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// ---------- 站点自己的 API（本站 D1）：联系表单与匿名事件 ----------
+// 只接 POST。GET 与其他方法落回静态层（404 页面），浏览器直接打开
+// /api/* 地址看到的是页面，不是原始 JSON。
+function apiHeaders(request, env) {
+  const headers = {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff",
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+    "Referrer-Policy": referrerPolicyFor(request.url),
+  };
+  if (env.SHIPSITE_ENVIRONMENT === "preview") headers["X-Robots-Tag"] = "noindex, nofollow";
+  return headers;
+}
+
+function apiJson(request, env, data, status = 200) {
+  return new Response(JSON.stringify(data), { status, headers: apiHeaders(request, env) });
+}
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// 每访客限流（内存即可，防滥用不防正常访客）：优先按 QA 访问头，
+// 其余按连接地址；一小时 5 条。
+const contactHits = new Map();
+
+function visitorKeyFor(request) {
+  const visit = request.headers.get("x-shipsite-qa-visit");
+  if (visit) return `visit:${visit.slice(0, 80)}`;
+  const ip = request.headers.get("cf-connecting-ip");
+  return ip ? `ip:${ip}` : "unknown";
+}
+
+function rateLimited(key) {
+  const now = Date.now();
+  const hits = (contactHits.get(key) ?? []).filter((t) => now - t < 3_600_000);
+  if (hits.length >= 5) return true;
+  hits.push(now);
+  contactHits.set(key, hits);
+  if (contactHits.size > 500) contactHits.clear();
+  return false;
+}
+
+export async function handleSiteApi(request, env) {
+  const path = new URL(request.url).pathname.replace(/\/+$/, "");
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return apiJson(request, env, { ok: false, error: "bad_json" }, 400);
+  }
+  if (body === null || typeof body !== "object") {
+    return apiJson(request, env, { ok: false, error: "bad_json" }, 400);
+  }
+  try {
+    if (path === "/api/_site/contact") {
+      const name = String(body.name ?? "").trim().slice(0, 120);
+      const email = String(body.email ?? "").trim().slice(0, 200);
+      const message = String(body.message ?? "").trim().slice(0, 5000);
+      const pagePath = String(body.path ?? "/").trim().slice(0, 200) || "/";
+      if (!EMAIL_RE.test(email) || !message) {
+        return apiJson(request, env, { ok: false, error: "invalid_fields" }, 400);
+      }
+      if (rateLimited(visitorKeyFor(request))) {
+        return apiJson(request, env, { ok: false, error: "rate_limited" }, 429);
+      }
+      const id = `msg_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`;
+      await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)")
+        .bind(id, pagePath, JSON.stringify({ name, email, message }), new Date().toISOString())
+        .run();
+      return apiJson(request, env, { ok: true });
+    }
+    if (path === "/api/_site/events") {
+      const name = String(body.name ?? "").trim().slice(0, 64);
+      if (!name) return apiJson(request, env, { ok: false, error: "invalid_name" }, 400);
+      const pagePath = String(body.path ?? "/").slice(0, 200);
+      const props = body.props && typeof body.props === "object" ? body.props : {};
+      const occurredAt = String(body.occurredAt ?? "").trim().slice(0, 40) || new Date().toISOString();
+      await env.DB.prepare("INSERT INTO shipsite_events (name, path, props, occurred_at) VALUES (?, ?, ?, ?)")
+        .bind(name, pagePath, JSON.stringify(props), occurredAt)
+        .run();
+      return apiJson(request, env, { ok: true });
+    }
+  } catch (error) {
+    console.warn(`site-api-failed:${path}: ${error?.message ?? error}`);
+    return apiJson(request, env, { ok: false, error: "storage_failed" }, 500);
+  }
+  return apiJson(request, env, { ok: false, error: "not_found" }, 404);
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    // 站点自己的 API：只接 POST；GET 落回静态层，浏览器直接打开 /api/* 得到 404 页面。
+    const requestPath = new URL(request.url).pathname;
+    if (request.method === "POST" && requestPath.startsWith("/api/_site/")) {
+      return handleSiteApi(request, env);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
