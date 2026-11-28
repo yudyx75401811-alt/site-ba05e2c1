@@ -1,0 +1,152 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-28T11:05:31.569Z",
+  "assets": {
+    "/images/hands-map-notes.jpg": {
+      "path": "/images/hands-map-notes.jpg",
+      "width": 1880,
+      "height": 1245,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "俯视视角，一双手在白纸上用黑笔写字，纸压在摊开的冰岛地图上，周围散落多支笔和一块橡皮。",
+      "subjectTags": [
+        "hands",
+        "map",
+        "paper",
+        "pen",
+        "planning",
+        "flatlay"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T11:05:31.569Z",
+      "sourceEtag": "dd0ab3a2749289ce1bec275742d52716"
+    },
+    "/images/hikers-checking-phone.jpg": {
+      "path": "/images/hikers-checking-phone.jpg",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Two hikers with large backpacks walking away on a narrow dirt trail through a rocky alpine meadow under an overcast sky.",
+      "subjectTags": [
+        "hikers",
+        "backpacks",
+        "trail",
+        "meadow",
+        "mountains",
+        "overcast"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T11:05:31.569Z",
+      "sourceEtag": "ee7fc0fa73ff5fadb4dfb5a50bfa17f2"
+    },
+    "/images/plan-table-map.jpg": {
+      "path": "/images/plan-table-map.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Overhead view of two people leaning over a wooden table spread with maps, pencils, a protractor, pliers, a notebook and mugs; one person points at a route on the map.",
+      "subjectTags": [
+        "map",
+        "planning",
+        "table",
+        "pencil",
+        "navigation",
+        "hands"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T11:05:31.569Z",
+      "sourceEtag": "fa568456526ad511e3ebb374193d2819"
+    },
+    "/images/ridge-dawn.png": {
+      "path": "/images/ridge-dawn.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "Layered mountain ridgelines at sunrise in warm golden haze; sun near the left horizon, dark silhouetted grassy hillside with scattered trees in the foreground.",
+      "subjectTags": [
+        "mountains",
+        "sunrise",
+        "ridge",
+        "haze",
+        "landscape",
+        "silhouette"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "atmospheric-background",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T11:05:31.569Z",
+      "sourceEtag": "34d6031865c788c43c1caff3d8ea66d4"
+    },
+    "/images/rocky-trail.jpg": {
+      "path": "/images/rocky-trail.jpg",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [],
+      "contentDescription": "Close view of dark rocky terrain on a forested hillside: large moss-covered boulders, rock face, and a foreground slope of gravel, pine needles and low moss.",
+      "subjectTags": [
+        "rocks",
+        "trail",
+        "moss",
+        "forest",
+        "gravel",
+        "terrain"
+      ],
+      "composition": "texture",
+      "textDensity": "none",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "atmospheric-background",
+        "decorative-texture",
+        "section-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-28T11:05:31.569Z",
+      "sourceEtag": "649616fca36875807ffa7168e5423125"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-28T11:05:31.569Z"
+  }
+}
