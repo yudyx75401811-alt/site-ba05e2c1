@@ -12,7 +12,7 @@ const zh = {
   tool: {
     regionLabel: "徒步时间计算器",
     outputLabel: "总用时与行程摘要",
-    badge: "本地处理 · 数据不上传",
+    badge: "本地处理 · 数据不上传 · 输入即出结果",
     fields: {
       distance: { label: "路线长度", hint: "轨迹或攻略里的数字，按公里填", placeholder: "12.5" },
       ascent: { label: "累计爬升", hint: "全程上坡相加，按米填", placeholder: "800" },
@@ -20,18 +20,13 @@ const zh = {
       pace: { label: "平地步速", hint: "多数人走山道在 4–5 公里/小时", placeholder: "5" },
       start: { label: "出发时间", hint: "24 小时制", placeholder: "08:00" },
       dusk: { label: "天黑期限", hint: "须在天黑前返回的时刻", placeholder: "19:00" },
-      pack: { label: "背包重量", hint: "8 公斤约等于过夜档（+8%）", placeholder: "8" },
+      pack: { label: "背包重量（公斤）", hint: "每多 1 公斤约多 1%，即 ×（1 + 公斤 ÷ 100）", placeholder: "8" },
       rest: { label: "每小时休息", hint: "按移动小时累计" },
       buffer: { label: "缓冲时间", hint: "找路、拍照等零头", placeholder: "20" },
       fitness: { label: "体能档" },
       grade: { label: "下坡坡度" },
     },
     restOptions: ["不休息", "每小时 5 分钟", "每小时 10 分钟", "每小时 15 分钟"] as const,
-    packOptions: [
-      { value: "5", label: "轻装（约 5 kg，+5%）" },
-      { value: "8", label: "标准（约 8 kg，+8%）" },
-      { value: "15", label: "重装（15 kg 以上，+15%）" },
-    ] as const,
     fitnessOptions: [
       { value: "novice", label: "新手 ×1.25（移动时间多四分之一）" },
       { value: "regular", label: "常规 ×1.00" },
@@ -41,7 +36,7 @@ const zh = {
       { value: "gentle", label: "平缓（5–12°，每 300 米 −10 分）" },
       { value: "steep", label: "陡峭（超过 12°，每 300 米 +10 分）" },
     ] as const,
-    foldSummary: "更多参数（体能 · 下坡 · 日落估算）",
+    foldSummary: "日落估算（日期 · 纬度 · 经度）",
     astronomy: {
       legend: "天文估算日落（本地计算）",
       dateLabel: "日期",
@@ -65,6 +60,7 @@ const zh = {
     ] as const,
     moreExamples: "更多示例",
     fewerExamples: "收起示例",
+    chipsCredit: "示例取常见单日行程的典型参数，按奈史密斯法则手算校核；点一下即填入，改任意数字就是你的路线。",
     resetDefaults: "恢复默认值",
     presets: {
       dayHike: { distanceKm: "12", ascentM: "800", descentM: "800", paceKmh: "5", packKg: "8", restPerHour: "10", bufferMin: "20", startTime: "08:00", duskTime: "19:00" },

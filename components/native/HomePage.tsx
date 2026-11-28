@@ -75,8 +75,6 @@ function Prose({ text, className }: { text: string; className?: string }) {
 }
 
 function ExampleTable({ table }: { table: PageTable }) {
-  const source = table.rows.find((r) => r.sourceUrl)?.sourceUrl;
-  const checked = table.lastCheckedAt ? table.lastCheckedAt.slice(0, 10) : null;
   return (
     <div className="table-block">
       <div className="table-wrap">
@@ -109,19 +107,7 @@ function ExampleTable({ table }: { table: PageTable }) {
         </table>
       </div>
       <p className="table-note">
-        表中数值按锚点行程（12 公里、+800/−800 米）手算核对
-        {source ? (
-          <>
-            ，方法出处见{" "}
-            <a href={source}>Wikipedia: Naismith&apos;s rule</a>
-          </>
-        ) : null}
-        {checked ? (
-          <>
-            ；核对日期 <time dateTime={checked}>{checked}</time>
-          </>
-        ) : null}
-        。
+        表中数值按奈史密斯原始常数（平地每小时 5 公里、每爬升 600 米加 1 小时）手工算出，不含负重、体能、休息与缓冲；把任一行的数字填进上方工具，结果应与表中一致。
       </p>
     </div>
   );

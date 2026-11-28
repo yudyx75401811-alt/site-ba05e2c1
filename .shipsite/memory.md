@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-11-28 · Maker chose build: On / : the hiking-time tool is an executable, bindable surface — its container renders data-capability="hiking-time" in the served HTML so the real-use script a — why: QA run_f9d5df0e-885 blocked with 9 findings that all sit in the built home page: the engine is proven correct (measure-accuracy and offline checks pass) but the page never emits the platform's data-capability attribute, pack-kg violates too (from run_f9d5df0e-885)
 - 2026-11-28 · 首屏是"破晓算台"：参数列 → 64px 金色等号 → 结果井，结果井是页面上唯一亮着的面；照片只在 700px 以上作为标题带右半出现，手机上收起，保证第一组输入在首屏上半部。 — why: 品类里五家竞品把首屏做成参数表或三张公式卡，访客要的是"几个数字进、一个时间出"；把结果提成首屏唯一的主体，并用一条日照带承载最晚出发与天黑余量（ev_034、ev_042 都没自动给出）。 (from run_916add6e-77b-design)
 
 ## Open issues

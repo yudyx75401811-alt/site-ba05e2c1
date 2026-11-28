@@ -281,7 +281,10 @@ async function main() {
   await page.fill("#dusk-time", "19:00");
 
   // 9) 复制摘要 + 分享链接回填（T9/T13）
-  try { await desktop.grantPermissions(["clipboard-read", "clipboard-write"], { origin }); } catch {}
+  // WebKit 不认识 clipboard-write：授权要到 newPage 时才应用并抛错，整个 WebKit 跑会被终止——只给 Chromium 授权
+  if (BROWSER === "chromium") {
+    try { await desktop.grantPermissions(["clipboard-read", "clipboard-write"], { origin }); } catch {}
+  }
   await page.locator('[data-tool-action="copy-summary"]').click();
   await page.waitForTimeout(300);
   const copyLabel = await page.locator('[data-tool-action="copy-summary"] .ht-copy-label').innerText();
@@ -335,6 +338,16 @@ async function main() {
   await page.locator('textarea[name="message"]').fill("verify-live 自动化测试留言：请忽略。");
   await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
   await page.waitForSelector('[data-shipsite-status]:not(:empty)', { timeout: 15000 });
+  // 等状态行离开「正在发送…」中间态再断言（fetch 进行中读到中间态会误判失败）
+  await page.waitForFunction(
+    () => {
+      const el = document.querySelector("[data-shipsite-status]");
+      const s = el ? (el.textContent || "").trim() : "";
+      return s !== "" && !s.includes("正在发送");
+    },
+    null,
+    { timeout: 20000 }
+  );
   const status = (await page.locator('[data-shipsite-status]').innerText()).trim();
   ok("contact-form", /已收到|已提交|已送达/.test(status) && !/失败/.test(status), status);
 

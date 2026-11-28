@@ -6,707 +6,248 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "徒步时间计算器 — 算总用时、抵达与最晚出发（免费）",
-    "description": "免费在线徒步时间计算器：输入距离、累计爬升与累计下降、步速、负重与休息，算出含休息的总用时、预计抵达时间与最晚出发时间，一键复制可发群的行程摘要。浏览器本地计算，无需注册。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "徒步时间计算器",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "f49933b73435b49f1f216899a1368822d52f366f62235d83d1bbe62b03a05cd1",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:c56e9fa15a83a1075ae9e23e0332d7632b24c93ab7921f661428c38ecfea12b1",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "徒步时间计算器 — 关于本站：计算口径与数据来源",
-    "description": "徒步时间计算器是谁维护的、按什么口径算时间。介绍奈史密斯法则的计算方法、本站的参数设定，以及它不做什么。",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "关于",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "5c34d7cc5f7dae78aa28d1ff178833846230cae7ec2514a6f12a88e649900c95",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:9536a39e5e78add0c1a98d9ed140b6bdd9ee4338094e26258ed73c2aab3a40d0",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "徒步时间计算器 — 联系我们",
-    "description": "向徒步时间计算器反馈计算结果问题、提交功能建议或提出隐私请求。通过页面表单留言，说明使用情况即可。",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "联系",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "54befe4b95aca21ea2f2ebad106aa402af46c2904401ba48e80e128e57bc416d",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:6d8e2f1827a447f7df6257013bf31e65aee02b3cda4fa2954215631f34c81b0e",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "徒步时间计算器 — 隐私政策",
-    "description": "徒步时间计算器的隐私说明：计算在浏览器本地完成，输入不上传；本站收集哪些信息、如何处理留言数据。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私政策",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e7ab50a3e7defbad049817e511c9380311ca749f1ec360cc28e511b2705c3ac5",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:83458d2be3911e500fa5e132a8fe11adbb173957390982bf7fd182714f3f7f84",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "徒步时间计算器 — 服务条款",
-    "description": "徒步时间计算器的服务条款：估算结果仅供出行参考、不构成安全建议，以及使用本站即表示接受的相关约定。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "服务条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "361773f84328893026ffe82a9afa3c9ef4ff23c9c6df76d3219c8087c0944230",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5d808c0419bf8be871d03b97e1f2d8c02848b970256e3b457f4b3c5766bea849",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-11-28"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "徒步时间计算器 — 算总用时、抵达与最晚出发（免费）",
+      "description": "免费在线徒步时间计算器：输入距离、累计爬升与累计下降、步速、负重与休息，算出含休息的总用时、预计抵达时间与最晚出发时间，一键复制可发群的行程摘要。浏览器本地计算，无需注册。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "徒步时间计算器",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "f49933b73435b49f1f216899a1368822d52f366f62235d83d1bbe62b03a05cd1",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:c56e9fa15a83a1075ae9e23e0332d7632b24c93ab7921f661428c38ecfea12b1",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "徒步时间计算器 — 关于本站：计算口径与数据来源",
+      "description": "徒步时间计算器是谁维护的、按什么口径算时间。介绍奈史密斯法则的计算方法、本站的参数设定，以及它不做什么。",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "关于",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "5c34d7cc5f7dae78aa28d1ff178833846230cae7ec2514a6f12a88e649900c95",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:9536a39e5e78add0c1a98d9ed140b6bdd9ee4338094e26258ed73c2aab3a40d0",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "徒步时间计算器 — 联系我们",
+      "description": "向徒步时间计算器反馈计算结果问题、提交功能建议或提出隐私请求。通过页面表单留言，说明使用情况即可。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "54befe4b95aca21ea2f2ebad106aa402af46c2904401ba48e80e128e57bc416d",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:6d8e2f1827a447f7df6257013bf31e65aee02b3cda4fa2954215631f34c81b0e",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "徒步时间计算器 — 隐私政策",
+      "description": "徒步时间计算器的隐私说明：计算在浏览器本地完成，输入不上传；本站收集哪些信息、如何处理留言数据。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私政策",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e7ab50a3e7defbad049817e511c9380311ca749f1ec360cc28e511b2705c3ac5",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:83458d2be3911e500fa5e132a8fe11adbb173957390982bf7fd182714f3f7f84",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "徒步时间计算器 — 服务条款",
+      "description": "徒步时间计算器的服务条款：估算结果仅供出行参考、不构成安全建议，以及使用本站即表示接受的相关约定。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "服务条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "361773f84328893026ffe82a9afa3c9ef4ff23c9c6df76d3219c8087c0944230",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5d808c0419bf8be871d03b97e1f2d8c02848b970256e3b457f4b3c5766bea849",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-28"
+    }
+  ],
   "nav": [
-  {
-    "label": "徒步时间计算器",
-    "href": "/"
-  },
-  {
-    "label": "关于本站",
-    "href": "/about/"
-  },
-  {
-    "label": "联系我们",
-    "href": "/contact/"
-  }
-],
+    {
+      "label": "徒步时间计算器",
+      "href": "/"
+    },
+    {
+      "label": "关于本站",
+      "href": "/about/"
+    },
+    {
+      "label": "联系我们",
+      "href": "/contact/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#0f2a23",
-  "surface": "#173a30",
-  "text": "#f1f4ec",
-  "accent": "#e8c33c",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "工具页首屏一条破晓带托住标题、下面是整幅算台（参数列 | 等号 | 结果井）；台下每段都是「一段文字 ＋ 一根实内容（照",
-  "navigationModel": "页眉只放方标与站点名，右侧是「关于」「联系」两个紧挨的链接；隐私与条款走页脚；主页不设第二个主动作，内页正文里给出「打开",
-  "heroComposition": "首屏左右两半等高：左半纯松绿底上宋体 h1 与一段导语在底边对齐、左对齐，右半一张破晓山脊照片满高，两半之间一条干净的竖",
-  "radiusFamily": "10px 面板、8px 结果井与按钮、6px 输入框、999px 芯片；没有胶囊形状的主按钮",
-  "buttonGeometry": "实心路标黄、48px 高、8px 圆角、深墨字 700；次要动作为 44px 描边芯片或带下划线的文字链；全站只有一种实",
-  "surfaceTreatment": "三级绿阶（#0F2A23 底 / #173A30 台面 / #1F4A3B 结果井）承担层级；静止元素不投阴影、没有渐变",
-  "backgroundTexture": "无纹理。台面是纯色，唯一的图形语言来自结果井里的日照带与参数与结果之间的那个等号。",
-  "dataDisplay": "数字等宽、右对齐；口径用表；结果井用一行算式交代口径，再用一条日照带把出发、抵达、天黑画在同一根带上。",
-  "iconLanguage": "不用图标集：只有文字标签、一个方标的等号几何、一条日照带；需要标记时用 6px 实心圆点。",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "结果数字与拆解行在 300ms 内自下 8px 淡入",
-    "日照带分段宽度在 700ms 内缓动生长",
-    "输入聚焦时描边 180ms 转路标黄并加 2px 外环"
-  ],
-  "typeScale": 1.6,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 48,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#0f2a23",
     "surface": "#173a30",
     "text": "#f1f4ec",
     "accent": "#e8c33c",
-    "secondary": "#6fa890",
-    "gradient": {
-      "angle": 195,
-      "from": "#293c26",
-      "to": "#50582b"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "工具页首屏一条破晓带托住标题、下面是整幅算台（参数列 | 等号 | 结果井）；台下每段都是「一段文字 ＋ 一根实内容（照",
+    "navigationModel": "页眉只放方标与站点名，右侧是「关于」「联系」两个紧挨的链接；隐私与条款走页脚；主页不设第二个主动作，内页正文里给出「打开",
+    "heroComposition": "首屏左右两半等高：左半纯松绿底上宋体 h1 与一段导语在底边对齐、左对齐，右半一张破晓山脊照片满高，两半之间一条干净的竖",
+    "radiusFamily": "10px 面板、8px 结果井与按钮、6px 输入框、999px 芯片；没有胶囊形状的主按钮",
+    "buttonGeometry": "实心路标黄、48px 高、8px 圆角、深墨字 700；次要动作为 44px 描边芯片或带下划线的文字链；全站只有一种实",
+    "surfaceTreatment": "三级绿阶（#0F2A23 底 / #173A30 台面 / #1F4A3B 结果井）承担层级；静止元素不投阴影、没有渐变",
+    "backgroundTexture": "无纹理。台面是纯色，唯一的图形语言来自结果井里的日照带与参数与结果之间的那个等号。",
+    "dataDisplay": "数字等宽、右对齐；口径用表；结果井用一行算式交代口径，再用一条日照带把出发、抵达、天黑画在同一根带上。",
+    "iconLanguage": "不用图标集：只有文字标签、一个方标的等号几何、一条日照带；需要标记时用 6px 实心圆点。",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "结果数字与拆解行在 300ms 内自下 8px 淡入",
+      "日照带分段宽度在 700ms 内缓动生长",
+      "输入聚焦时描边 180ms 转路标黄并加 2px 外环"
+    ],
+    "typeScale": 1.6,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 48,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#0f2a23",
+      "surface": "#173a30",
+      "text": "#f1f4ec",
+      "accent": "#e8c33c",
+      "secondary": "#6fa890",
+      "gradient": {
+        "angle": 195,
+        "from": "#293c26",
+        "to": "#50582b"
+      },
+      "font": "\"Noto Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
+      "headingFont": "\"Noto Serif SC\", \"Songti SC\", \"SimSun\", serif"
     },
-    "font": "\"Noto Sans SC\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif",
-    "headingFont": "\"Noto Serif SC\", \"Songti SC\", \"SimSun\", serif"
-  },
-  "variantDefaults": {
-    "hero": "破晓命令带：宋体 h1 在上、一段导语在下、底边对齐，没有徽标、按钮或第二段",
-    "tool": "一张暗松绿算台卡：参数列（2×2 数字 + 出发/天黑 + 折叠的更多参数 + 两个示例芯片）| 64px 金色方角等号",
-    "cards": "只做「一句标题＋一句解释」的条目，左对齐、无图标、无描边，组内间距小于组外",
-    "table": "等宽数字右对齐，表头一句小字说明，行间用留白不用横线；手机上折成带标签的行卡",
-    "media": "满栏横条照片，压暗去饱和到松绿一侧，无边框、不叠字，照片上不加渐变蒙版"
-  },
-  "aestheticDirection": "破晓算台：暗松绿的台面、一个路标黄的等号、灯下那张写着 5 小时 02 分的行程纸与上面一条日照带。",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "破晓命令带：宋体 h1 在上、一段导语在下、底边对齐，没有徽标、按钮或第二段",
+      "tool": "一张暗松绿算台卡：参数列（2×2 数字 + 出发/天黑 + 折叠的更多参数 + 两个示例芯片）| 64px 金色方角等号",
+      "cards": "只做「一句标题＋一句解释」的条目，左对齐、无图标、无描边，组内间距小于组外",
+      "table": "等宽数字右对齐，表头一句小字说明，行间用留白不用横线；手机上折成带标签的行卡",
+      "media": "满栏横条照片，压暗去饱和到松绿一侧，无边框、不叠字，照片上不加渐变蒙版"
     },
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 1,
-      "distance": 1,
-      "ease": "cubic-bezier(0.22,1,0.36,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "算完就能发群",
-    "lede": "填几个数字，拿到含休息的总用时、抵达与最晚出发，再复制成一段能发群的话。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "破晓算台：暗松绿的台面、一个路标黄的等号、灯下那张写着 5 小时 02 分的行程纸与上面一条日照带。",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1,
+        "section": 1.3
       },
-      {
-        "type": "hero",
-        "variant": "破晓带：左右两半等高，左半纯松绿底上是宋体 h1 与一段导语（左对齐两栏并排），右半是一张满高照片，两半之间是一条干净的",
-        "source": "opening",
-        "emphasis": "lead",
-        "motion": "带内文字 200ms 淡入，照片不动"
-      },
-      {
-        "type": "row",
-        "variant": "算台行：整幅 12 栏，参数列 | 64px 金色等号 | 结果井，三栏共用一个底边",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "tool",
-                "variant": "暗松绿算台卡：左列四个数字输入（2×2）与出发、天黑两行，加一处「更多参数」折叠与两枚示例芯片；中间 64px 金色等号",
-                "emphasis": "lead",
-                "capability": "hiking-time",
-                "motion": "改动任一数字时结果与拆解行 300ms 淡入；日照带分段 700ms 缓动生长；reduced-motion 下立即呈现"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "流程段：左五步、右桌面地图照片，两栏同一条上沿",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "五步写成编号列表，序号与标题同字号、不加粗不放大的 01/02 装饰",
-                "source": "how-it-works"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "照片撑满整栏，压暗到松绿一侧，无边框无投影",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "口径段：左正文与三条假设，右碎石路面近景",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "variant": "正文行长 36em",
-                "source": "assumptions"
-              },
-              {
-                "type": "cards",
-                "variant": "三条假设写成「一句标题＋一句解释」，无图标、无描边、左对齐",
-                "source": "assumptions"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "media",
-                "variant": "窄横条照片，与左栏底边对齐",
-                "source": "assumptions"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "摘要段：左三条要点、右本节唯一的大图",
-        "children": [
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "prose",
-                "source": "trip-summary"
-              },
-              {
-                "type": "cards",
-                "variant": "三条要点，与口径段同一写法的条目",
-                "source": "trip-summary"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 6,
-            "children": [
-              {
-                "type": "media",
-                "variant": "大图撑满右半，高过左栏文字块，无边框",
-                "source": "trip-summary"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "示例段：说明在上，四列表格在下，整幅宽度",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "prose",
-                "source": "examples"
-              },
-              {
-                "type": "table",
-                "variant": "等宽数字右对齐、行间靠留白不画横线；手机上折成带标签的行卡",
-                "source": "examples"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "variant": "问答段：一问一答的折叠条目",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "faq",
-                "variant": "六个问答，同一套 19px 标题与 16px 正文，不画分割线",
-                "source": "faq"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 1,
+        "distance": 1,
+        "ease": "cubic-bezier(0.22,1,0.36,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "标题段：左 h1 与正文、右一张桌面地图照片",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "页面标题区：宋体 h1「关于徒步时间计算器」加一段正文，左对齐，无按钮",
-                  "source": "what-it-is",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "照片撑满右栏、与标题栏同底边",
-                  "source": "what-it-is"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "正文行长 36em，起始栏线与标题同一根",
-                  "source": "how-it-calculates"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "同字号同高，与左栏并列",
-                  "source": "limits"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "比正文安静一档",
-                  "source": "what-it-does-not-do"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "正文",
-                  "source": "who-runs"
-                },
-                {
-                  "type": "actions",
-                  "variant": "与首页同一个形状的实心主按钮，下面没有第二个按钮",
-                  "source": "who-runs",
-                  "label": "打开徒步时间计算器"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "算完就能发群",
+      "lede": "填几个数字，拿到含休息的总用时、抵达与最晚出发，再复制成一段能发群的话。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "variant": "左写什么与三类来信、右留言表单",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "h1「联系我们」加一段正文，左对齐",
-                  "source": "what-to-write",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "cards",
-                  "variant": "三类来信写成「一句标题＋一句解释」的条目",
-                  "source": "what-to-write"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "reply-time"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "cannot-help"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "法律页标题区：h1「隐私政策」加第一条正文，行长 36em",
-                  "source": "calculation-local",
-                  "emphasis": "lead"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "what-we-collect"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "no-sale"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "法律页标题区：h1「服务条款」加第一条正文",
-                  "source": "as-is",
-                  "emphasis": "lead"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "not-safety-advice"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "ip-and-independence"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 8,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "changes"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -875,364 +416,835 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "标题段：左 h1 与正文、右一张桌面地图照片",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "页面标题区：宋体 h1「关于徒步时间计算器」加一段正文，左对齐，无按钮",
+                    "source": "what-it-is",
+                    "emphasis": "lead"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "照片撑满右栏、与标题栏同底边",
+                    "source": "what-it-is"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "正文行长 36em，起始栏线与标题同一根",
+                    "source": "how-it-calculates"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "同字号同高，与左栏并列",
+                    "source": "limits"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "比正文安静一档",
+                    "source": "what-it-does-not-do"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "正文",
+                    "source": "who-runs"
+                  },
+                  {
+                    "type": "actions",
+                    "variant": "与首页同一个形状的实心主按钮，下面没有第二个按钮",
+                    "source": "who-runs",
+                    "label": "打开徒步时间计算器"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "variant": "左写什么与三类来信、右留言表单",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "h1「联系我们」加一段正文，左对齐",
+                    "source": "what-to-write",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "三类来信写成「一句标题＋一句解释」的条目",
+                    "source": "what-to-write"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "reply-time"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "cannot-help"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "法律页标题区：h1「隐私政策」加第一条正文，行长 36em",
+                    "source": "calculation-local",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "what-we-collect"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "no-sale"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "法律页标题区：h1「服务条款」加第一条正文",
+                    "source": "as-is",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "not-safety-advice"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "ip-and-independence"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "changes"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "破晓带：左右两半等高，左半纯松绿底上是宋体 h1 与一段导语（左对齐两栏并排），右半是一张满高照片，两半之间是一条干净的",
+            "source": "opening",
+            "emphasis": "lead",
+            "motion": "带内文字 200ms 淡入，照片不动"
+          },
+          {
+            "type": "row",
+            "variant": "算台行：整幅 12 栏，参数列 | 64px 金色等号 | 结果井，三栏共用一个底边",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "tool",
+                    "variant": "暗松绿算台卡：左列四个数字输入（2×2）与出发、天黑两行，加一处「更多参数」折叠与两枚示例芯片；中间 64px 金色等号",
+                    "emphasis": "lead",
+                    "capability": "hiking-time",
+                    "motion": "改动任一数字时结果与拆解行 300ms 淡入；日照带分段 700ms 缓动生长；reduced-motion 下立即呈现"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "流程段：左五步、右桌面地图照片，两栏同一条上沿",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "五步写成编号列表，序号与标题同字号、不加粗不放大的 01/02 装饰",
+                    "source": "how-it-works"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "照片撑满整栏，压暗到松绿一侧，无边框无投影",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "口径段：左正文与三条假设，右碎石路面近景",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "正文行长 36em",
+                    "source": "assumptions"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "三条假设写成「一句标题＋一句解释」，无图标、无描边、左对齐",
+                    "source": "assumptions"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "窄横条照片，与左栏底边对齐",
+                    "source": "assumptions"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "摘要段：左三条要点、右本节唯一的大图",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "trip-summary"
+                  },
+                  {
+                    "type": "cards",
+                    "variant": "三条要点，与口径段同一写法的条目",
+                    "source": "trip-summary"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "media",
+                    "variant": "大图撑满右半，高过左栏文字块，无边框",
+                    "source": "trip-summary"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "示例段：说明在上，四列表格在下，整幅宽度",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "examples"
+                  },
+                  {
+                    "type": "table",
+                    "variant": "等宽数字右对齐、行间靠留白不画横线；手机上折成带标签的行卡",
+                    "source": "examples"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "variant": "问答段：一问一答的折叠条目",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "六个问答，同一套 19px 标题与 16px 正文，不画分割线",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "hiking-time",
-    "title": "徒步时间计算器",
-    "jtbd": "按奈史密斯法则把一条路线换算成含休息的行程：移动分钟 = round((路线长度 ÷ 平地步速 × 60 + 累计爬升 ÷ 600 × 60) × (1 + 背包公斤 ÷ 100))；休息分钟 = round(移动分钟 ÷ 60 × 每小时休息分钟)；总用时 = 移动 + 休息 + 缓冲分钟；抵达时刻 = 出发时刻 + 总用时；最晚出发时刻 = 当地天黑时刻 − 总用时；天黑余量 = 当地天黑时刻 − 抵达时刻；累计下降不进入任何时间项，只生成一行长下坡提示。结果区显示「X",
-    "inputs": [
-      {
-        "id": "distance-km",
-        "kind": "number",
-        "label": "路线长度（公里）",
-        "placeholder": "12",
-        "required": true
+    {
+      "id": "hiking-time",
+      "title": "徒步时间计算器",
+      "jtbd": "按奈史密斯法则把一条路线换算成含休息的行程：移动分钟 = round((路线长度 ÷ 平地步速 × 60 + 累计爬升 ÷ 600 × 60) × (1 + 背包公斤 ÷ 100))；休息分钟 = round(移动分钟 ÷ 60 × 每小时休息分钟)；总用时 = 移动 + 休息 + 缓冲分钟；抵达时刻 = 出发时刻 + 总用时；最晚出发时刻 = 当地天黑时刻 − 总用时；天黑余量 = 当地天黑时刻 − 抵达时刻；累计下降不进入任何时间项，只生成一行长下坡提示。结果区显示「X",
+      "inputs": [
+        {
+          "id": "distance-km",
+          "kind": "number",
+          "label": "路线长度（公里）",
+          "placeholder": "12",
+          "required": true
+        },
+        {
+          "id": "ascent-m",
+          "kind": "number",
+          "label": "累计爬升（米）",
+          "placeholder": "800",
+          "required": true
+        },
+        {
+          "id": "descent-m",
+          "kind": "number",
+          "label": "累计下降（米）",
+          "placeholder": "800"
+        },
+        {
+          "id": "pace-kmh",
+          "kind": "number",
+          "label": "平地步速（公里/小时）",
+          "placeholder": "5",
+          "required": true
+        },
+        {
+          "id": "start-time",
+          "kind": "text",
+          "label": "出发时间",
+          "placeholder": "08:00",
+          "required": true
+        },
+        {
+          "id": "dusk-time",
+          "kind": "text",
+          "label": "当地天黑时间",
+          "placeholder": "19:00",
+          "required": true
+        },
+        {
+          "id": "pack-kg",
+          "kind": "number",
+          "label": "背包重量（公斤）",
+          "placeholder": "8"
+        },
+        {
+          "id": "rest-min-hour",
+          "kind": "select",
+          "label": "每小时休息（分钟）",
+          "options": [
+            {
+              "value": "0",
+              "label": "不休息"
+            },
+            {
+              "value": "5",
+              "label": "每小时 5 分钟"
+            },
+            {
+              "value": "10",
+              "label": "每小时 10 分钟"
+            },
+            {
+              "value": "15",
+              "label": "每小时 15 分钟"
+            }
+          ]
+        },
+        {
+          "id": "buffer-min",
+          "kind": "number",
+          "label": "缓冲时间（分钟）",
+          "placeholder": "20"
+        }
+      ],
+      "output": {
+        "label": "总用时与行程摘要",
+        "description": "以「5 小时 02 分」形式给出总用时（42px 以上大字号）、移动/休息/缓冲三行拆分、一行算式、预计抵达与最晚出发与天黑余量三个时刻、一条从出发到天黑的日照带，以及一段点按即复制的行程摘要文本；输入非法时在字段下方给出提示并保留上一次结果并标注为旧值。"
       },
-      {
-        "id": "ascent-m",
-        "kind": "number",
-        "label": "累计爬升（米）",
-        "placeholder": "800",
-        "required": true
-      },
-      {
-        "id": "descent-m",
-        "kind": "number",
-        "label": "累计下降（米）",
-        "placeholder": "800"
-      },
-      {
-        "id": "pace-kmh",
-        "kind": "number",
-        "label": "平地步速（公里/小时）",
-        "placeholder": "5",
-        "required": true
-      },
-      {
-        "id": "start-time",
-        "kind": "text",
-        "label": "出发时间",
-        "placeholder": "08:00",
-        "required": true
-      },
-      {
-        "id": "dusk-time",
-        "kind": "text",
-        "label": "当地天黑时间",
-        "placeholder": "19:00",
-        "required": true
-      },
-      {
-        "id": "pack-kg",
-        "kind": "number",
-        "label": "背包重量（公斤）",
-        "placeholder": "8"
-      },
-      {
-        "id": "rest-min-hour",
-        "kind": "select",
-        "label": "每小时休息（分钟）",
-        "options": [
-          {
-            "value": "0",
-            "label": "不休息"
+      "acceptance": [
+        {
+          "id": "default-day-hike",
+          "given": {
+            "distance-km": "12",
+            "ascent-m": "800",
+            "descent-m": "800",
+            "pace-kmh": "5",
+            "pack-kg": "8",
+            "rest-min-hour": "10",
+            "buffer-min": "20",
+            "start-time": "08:00",
+            "dusk-time": "19:00"
           },
-          {
-            "value": "5",
-            "label": "每小时 5 分钟"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "5 小时 02 分"
+            },
+            {
+              "kind": "contains",
+              "value": "4 小时 02 分"
+            },
+            {
+              "kind": "contains",
+              "value": "13:02"
+            },
+            {
+              "kind": "contains",
+              "value": "13:58"
+            }
+          ]
+        },
+        {
+          "id": "flat-easy-loop",
+          "given": {
+            "distance-km": "8",
+            "ascent-m": "0",
+            "descent-m": "0",
+            "pace-kmh": "5",
+            "pack-kg": "0",
+            "rest-min-hour": "0",
+            "buffer-min": "0",
+            "start-time": "08:00",
+            "dusk-time": "19:00"
           },
-          {
-            "value": "10",
-            "label": "每小时 10 分钟"
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "1 小时 36 分"
+            },
+            {
+              "kind": "contains",
+              "value": "09:36"
+            }
+          ]
+        },
+        {
+          "id": "summit-push",
+          "given": {
+            "distance-km": "20",
+            "ascent-m": "1500",
+            "descent-m": "1500",
+            "pace-kmh": "4",
+            "pack-kg": "12",
+            "rest-min-hour": "15",
+            "buffer-min": "30",
+            "start-time": "06:00",
+            "dusk-time": "19:00"
           },
-          {
-            "value": "15",
-            "label": "每小时 15 分钟"
-          }
-        ]
-      },
-      {
-        "id": "buffer-min",
-        "kind": "number",
-        "label": "缓冲时间（分钟）",
-        "placeholder": "20"
-      }
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "11 小时 00 分"
+            },
+            {
+              "kind": "contains",
+              "value": "17:00"
+            },
+            {
+              "kind": "contains",
+              "value": "08:00"
+            }
+          ]
+        },
+        {
+          "id": "missing-distance",
+          "given": {
+            "distance-km": "",
+            "ascent-m": "800",
+            "descent-m": "800",
+            "pace-kmh": "5",
+            "pack-kg": "8",
+            "rest-min-hour": "10",
+            "buffer-min": "20",
+            "start-time": "08:00",
+            "dusk-time": "19:00"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "先填路线长度"
+            }
+          ],
+          "expectedState": "error"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "全部计算在你的浏览器里完成，输入的数字不上传、不保存，也不写进任何账户；关掉页面即消失。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula"
     ],
-    "output": {
-      "label": "总用时与行程摘要",
-      "description": "以「5 小时 02 分」形式给出总用时（42px 以上大字号）、移动/休息/缓冲三行拆分、一行算式、预计抵达与最晚出发与天黑余量三个时刻、一条从出发到天黑的日照带，以及一段点按即复制的行程摘要文本；输入非法时在字段下方给出提示并保留上一次结果并标注为旧值。"
-    },
-    "acceptance": [
-      {
-        "id": "default-day-hike",
-        "given": {
-          "distance-km": "12",
-          "ascent-m": "800",
-          "descent-m": "800",
-          "pace-kmh": "5",
-          "pack-kg": "8",
-          "rest-min-hour": "10",
-          "buffer-min": "20",
-          "start-time": "08:00",
-          "dusk-time": "19:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "5 小时 02 分"
-          },
-          {
-            "kind": "contains",
-            "value": "4 小时 02 分"
-          },
-          {
-            "kind": "contains",
-            "value": "13:02"
-          },
-          {
-            "kind": "contains",
-            "value": "13:58"
-          }
-        ]
-      },
-      {
-        "id": "flat-easy-loop",
-        "given": {
-          "distance-km": "8",
-          "ascent-m": "0",
-          "descent-m": "0",
-          "pace-kmh": "5",
-          "pack-kg": "0",
-          "rest-min-hour": "0",
-          "buffer-min": "0",
-          "start-time": "08:00",
-          "dusk-time": "19:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "1 小时 36 分"
-          },
-          {
-            "kind": "contains",
-            "value": "09:36"
-          }
-        ]
-      },
-      {
-        "id": "summit-push",
-        "given": {
-          "distance-km": "20",
-          "ascent-m": "1500",
-          "descent-m": "1500",
-          "pace-kmh": "4",
-          "pack-kg": "12",
-          "rest-min-hour": "15",
-          "buffer-min": "30",
-          "start-time": "06:00",
-          "dusk-time": "19:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "11 小时 00 分"
-          },
-          {
-            "kind": "contains",
-            "value": "17:00"
-          },
-          {
-            "kind": "contains",
-            "value": "08:00"
-          }
-        ]
-      },
-      {
-        "id": "missing-distance",
-        "given": {
-          "distance-km": "",
-          "ascent-m": "800",
-          "descent-m": "800",
-          "pace-kmh": "5",
-          "pack-kg": "8",
-          "rest-min-hour": "10",
-          "buffer-min": "20",
-          "start-time": "08:00",
-          "dusk-time": "19:00"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "先填路线长度"
-          }
-        ],
-        "expectedState": "error"
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "全部计算在你的浏览器里完成，输入的数字不上传、不保存，也不写进任何账户；关掉页面即消失。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "cc67a066b887ce5807a7e66662177be906d2298854bdb511b3add8367dcd3c51",
   "assetPlan": [
-  {
-    "path": "/images/ridge-dawn.png",
-    "subject": "",
-    "purpose": "",
-    "alt": "hero subject",
-    "source": "https://images.pexels.com/photos/11834006/pexels-photo-11834006.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/silhouette-of-mountains-11834006/",
-    "license": "pexels-license",
-    "attribution": "Francesco Ungaro via Pexels",
-    "kind": "decorative",
-    "role": "hero-subject",
-    "route": "/",
-    "sectionId": null,
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "满高撑住标题带右半，左缘是一条硬竖缝直接抵到松绿底；整体压暗到松绿一侧，照片上不压字、不加圆角。",
-    "shape": "竖切半栏的满高矩形，无圆角"
-  },
-  {
-    "path": "/images/plan-table-map.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/5302811/pexels-photo-5302811.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/person-pointing-on-a-map-5302811/",
-    "license": "pexels-license",
-    "attribution": "cottonbro studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "撑满右栏、与左侧五步列表同一条上沿；压暗去饱和，图上看不到可读的地名，避免被当成某条具体路线。",
-    "shape": "满栏横条，无圆角"
-  },
-  {
-    "path": "/images/rocky-trail.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/12303756/pexels-photo-12303756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/gray-rocky-mountain-in-close-up-shot-12303756/",
-    "license": "pexels-license",
-    "attribution": "Yaroslav Chaadaev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "assumptions",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "窄横条贴在右栏，与左侧正文底边对齐；压暗到松绿一侧，让石头的灰不抢路标黄。",
-    "shape": "窄横条，无圆角"
-  },
-  {
-    "path": "/images/hikers-checking-phone.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/35979533/pexels-photo-35979533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/backpackers-hiking-on-scenic-mountain-trail-35979533/",
-    "license": "pexels-license",
-    "attribution": "sig via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "trip-summary",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "本节唯一的大图，撑满右半并高过左栏文字块；压暗去饱和，人物不直视镜头，避免摆拍感。",
-    "shape": "满半栏横图，无圆角"
-  },
-  {
-    "path": "/images/hands-map-notes.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/4640880/pexels-photo-4640880.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-piece-of-paper-4640880/",
-    "license": "pexels-license",
-    "attribution": "ArtHouse Studio via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/about/",
-    "sectionId": "what-it-is",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "撑满右栏，与左侧标题同底边；压暗处理与首页三张照片一致，让关于页与首页是同一套图。",
-    "shape": "满栏竖图，无圆角"
-  }
-],
+    {
+      "path": "/images/ridge-dawn.png",
+      "subject": "",
+      "purpose": "",
+      "alt": "hero subject",
+      "source": "https://images.pexels.com/photos/11834006/pexels-photo-11834006.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/silhouette-of-mountains-11834006/",
+      "license": "pexels-license",
+      "attribution": "Francesco Ungaro via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "满高撑住标题带右半，左缘是一条硬竖缝直接抵到松绿底；整体压暗到松绿一侧，照片上不压字、不加圆角。",
+      "shape": "竖切半栏的满高矩形，无圆角"
+    },
+    {
+      "path": "/images/plan-table-map.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/5302811/pexels-photo-5302811.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/person-pointing-on-a-map-5302811/",
+      "license": "pexels-license",
+      "attribution": "cottonbro studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "撑满右栏、与左侧五步列表同一条上沿；压暗去饱和，图上看不到可读的地名，避免被当成某条具体路线。",
+      "shape": "满栏横条，无圆角"
+    },
+    {
+      "path": "/images/rocky-trail.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/12303756/pexels-photo-12303756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/gray-rocky-mountain-in-close-up-shot-12303756/",
+      "license": "pexels-license",
+      "attribution": "Yaroslav Chaadaev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "assumptions",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "窄横条贴在右栏，与左侧正文底边对齐；压暗到松绿一侧，让石头的灰不抢路标黄。",
+      "shape": "窄横条，无圆角"
+    },
+    {
+      "path": "/images/hikers-checking-phone.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/35979533/pexels-photo-35979533.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/backpackers-hiking-on-scenic-mountain-trail-35979533/",
+      "license": "pexels-license",
+      "attribution": "sig via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "trip-summary",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "本节唯一的大图，撑满右半并高过左栏文字块；压暗去饱和，人物不直视镜头，避免摆拍感。",
+      "shape": "满半栏横图，无圆角"
+    },
+    {
+      "path": "/images/hands-map-notes.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/4640880/pexels-photo-4640880.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-person-writing-on-a-piece-of-paper-4640880/",
+      "license": "pexels-license",
+      "attribution": "ArtHouse Studio via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/about/",
+      "sectionId": "what-it-is",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "撑满右栏，与左侧标题同底边；压暗处理与首页三张照片一致，让关于页与首页是同一套图。",
+      "shape": "满栏竖图，无圆角"
+    }
+  ],
   "recipeCss": ":root{--background:#0F2A23;--surface:#173A30;--well:#1F4A3B;--text:#F1F4EC;--muted:#BFCFC5;--accent:#E8C33C;--accent-ink:#101F1A;--secondary:#6FA890;--input:#0B211C;--edge:rgba(241,244,236,.45);--radius:10px;--radius-sm:8px;--wrap:1200px;--font-body:\"Noto Sans SC\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;--font-head:\"Noto Serif SC\",\"Songti SC\",serif}\n*,*::before,*::after{box-sizing:border-box}\nhtml{-webkit-text-size-adjust:100%}\nbody{margin:0;background:var(--background);color:var(--text);font:400 16px/1.8 var(--font-body);overflow-wrap:break-word;word-break:normal}\nh1,h2,h3{font-family:var(--font-head);font-weight:700;line-height:1.35;margin:0;text-wrap:balance;letter-spacing:0}\nh1{font-size:clamp(28px,3.2vw,44px)}h2{font-size:clamp(22px,2.2vw,32px)}h3{font-size:19px;line-height:1.5}\np{margin:0;max-width:36em;text-wrap:pretty;overflow-wrap:break-word}\na{color:var(--accent);text-underline-offset:3px}\n.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:clamp(16px,4vw,32px)}\n.bench{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1.05fr);background:var(--surface);border-radius:var(--radius);padding:24px}\nlabel{display:block;font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:6px}\ninput,select,textarea{appearance:none;width:100%;min-height:48px;padding:0 12px;background:var(--input);color:var(--text);border:1px solid var(--edge);border-radius:6px;font:600 18px/1.2 var(--font-body);font-variant-numeric:tabular-nums}\ntextarea{min-height:120px;padding:10px 12px;font-weight:400;font-size:16px;line-height:1.7}\ninput:hover,select:hover,textarea:hover{border-color:var(--text)}\ninput:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\nbutton{font:700 16px/1 var(--font-body);border-radius:var(--radius-sm);min-height:44px;cursor:pointer;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}\n.primary{width:100%;min-height:48px;border:0;background:var(--accent);color:var(--accent-ink)}\n.primary:hover{background:#F3D35C}.primary:active{background:#CFA82A;transform:translateY(1px)}\n.primary:disabled{background:#5C6B52;color:#C9D2C8;cursor:not-allowed}\n.ghost{background:transparent;border:1px solid var(--edge);color:var(--text);padding:0 14px}\n.ghost:hover{border-color:var(--accent);color:var(--accent)}\n.ghost:active{transform:translateY(1px)}\n.chip{background:transparent;border:1px solid var(--edge);border-radius:999px;color:var(--text);padding:0 14px;font-weight:500;font-size:14px}\n.chip:hover{border-color:var(--accent);color:var(--accent)}\n.well{background:var(--well);border-radius:var(--radius-sm);padding:20px}\n.total{font-family:var(--font-head);font-weight:700;font-size:clamp(32px,3.6vw,52px);line-height:1.1}\n.eq{display:grid;place-items:center;font:700 44px/1 var(--font-head);color:var(--accent)}\n@media(max-width:900px){.bench{grid-template-columns:1fr;padding:16px}.eq{font:700 26px/1 var(--font-head);padding-block:6px}}\n@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "hiking-time"
+    "executableCapabilityIds": [
+      "hiking-time"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
   "ogImage": "/images/ridge-dawn.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "工具",
-    "links": [
-      {
-        "label": "徒步时间计算器",
-        "href": "/"
-      }
-    ]
-  },
-  {
-    "title": "本站",
-    "links": [
-      {
-        "label": "关于本站",
-        "href": "/about/"
-      },
-      {
-        "label": "联系我们",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "条款与隐私",
-    "links": [
-      {
-        "label": "隐私政策",
-        "href": "/privacy/"
-      },
-      {
-        "label": "服务条款",
-        "href": "/terms/"
-      }
-    ]
-  }
-],
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "徒步时间计算器",
+          "href": "/"
+        }
+      ]
+    },
+    {
+      "title": "本站",
+      "links": [
+        {
+          "label": "关于本站",
+          "href": "/about/"
+        },
+        {
+          "label": "联系我们",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "条款与隐私",
+      "links": [
+        {
+          "label": "隐私政策",
+          "href": "/privacy/"
+        },
+        {
+          "label": "服务条款",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
   "footerNote": "本站是个人独立运营的免费工具，与任何地图、导航或登山平台没有隶属关系；估算结果仅供行程参考，不构成安全建议。"
 }

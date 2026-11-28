@@ -20,7 +20,7 @@
         },
         {
           "title": "加上负重与下坡坡度",
-          "body": "背包三档：轻装 5 公斤（+5%）、标准 8 公斤（+8%）、重装 15 公斤以上（+15%）。下坡两档：平缓每 300 米减 10 分钟，陡峭加 10 分钟，写进口径对照。"
+          "body": "背包按公斤填：每多 1 公斤，移动时间约多 1%（默认 8 公斤即 ×1.08），要背多少写多少。下坡两档：平缓每 300 米减 10 分钟，陡峭加 10 分钟，写进口径对照。"
         },
         {
           "title": "填出发时间、天黑期限与休息缓冲",
@@ -92,8 +92,7 @@
             ],
             "status": "working",
             "recordKey": "example-6km-300m",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
@@ -104,8 +103,7 @@
             ],
             "status": "working",
             "recordKey": "example-8km-flat",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
@@ -116,8 +114,7 @@
             ],
             "status": "working",
             "recordKey": "example-10km-600m",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
@@ -128,8 +125,7 @@
             ],
             "status": "working",
             "recordKey": "example-14km-1000m",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
@@ -140,8 +136,7 @@
             ],
             "status": "working",
             "recordKey": "example-16km-800m",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           },
           {
             "cells": [
@@ -152,11 +147,9 @@
             ],
             "status": "working",
             "recordKey": "example-20km-1500m",
-            "observedAt": "2026-11-28",
-            "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule"
+            "observedAt": "2026-11-28"
           }
-        ],
-        "lastCheckedAt": "2026-11-28"
+        ]
       }
     }
   ],
