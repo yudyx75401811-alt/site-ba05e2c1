@@ -247,7 +247,7 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
           =
         </div>
         <div className="well">
-          <div data-tool-output aria-live="polite" aria-label={t.outputLabel}>
+          <div data-tool-output role="region" aria-live="polite" aria-label={t.outputLabel}>
             {stale && error ? (
               <p className="ht-stale" role="status">
                 {error.error.message}
