@@ -15,7 +15,7 @@ const HEAD_PHOTO = {
   caption: "路程、爬升与配速都从出发前的这一步来——工具的输入就是这张桌上的数字",
 };
 
-export function AboutPage({ route, content }: Props) {
+export function AboutPage({ route, content, config }: Props) {
   const [intro, ...rest] = content.sections;
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   const rows: PageSection[][] = [];
@@ -23,7 +23,7 @@ export function AboutPage({ route, content }: Props) {
   const lastRow = rows.length - 1;
   return (
     <>
-      <SiteHeader route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="page-head">
           <div className="wrap page-head-grid">
@@ -69,7 +69,7 @@ export function AboutPage({ route, content }: Props) {
           </section>
         ))}
       </main>
-      <SiteFooter route={route.path} />
+      <SiteFooter config={config} currentPath={route.path} />
     </>
   );
 }

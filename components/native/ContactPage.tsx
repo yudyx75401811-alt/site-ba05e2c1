@@ -18,13 +18,13 @@ export function ContactPage({ route, content, config }: Props) {
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
   return (
     <>
-      <SiteHeader route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="page-head contact-head">
           <div className="wrap contact-grid">
             <div className="contact-title">
               <h1>{content.h1 ?? content.title}</h1>
-              {content.heroText ? <p className="doc-lead">{content.heroText}</p> : null}
+              {content.heroText ? <p className="doc-lead">{inline(content.heroText, "hero")}</p> : null}
               {cta ? (
                 <a className="primary contact-cta" href={cta.href}>
                   {cta.label}
@@ -70,7 +70,7 @@ export function ContactPage({ route, content, config }: Props) {
           </div>
         </section>
       </main>
-      <SiteFooter route={route.path} />
+      <SiteFooter config={config} currentPath={route.path} />
     </>
   );
 }

@@ -1,38 +1,46 @@
-// 站点页眉与页脚（本站自己的 chrome，平台不改写本文件）。
-// 契约：SiteHeader/SiteFooter 命名导出；config.nav 渲染并对当前路由给
-// aria-current="page"；config.brandLogo 用作方标图；config.footerGroups 与
-// footerNote 渲染页脚；每页第一条是跳到正文的 skip link。
-import { siteConfig } from "../../lib/site-config";
-import { footerRights, uiStrings } from "../../lib/ui-strings";
+"use client";
 
-function norm(path: string): string {
-  const p = path.replace(/\/+$/, "");
+// 站点页眉与页脚（本站自己的 chrome，平台不改写本文件）。
+// 契约：SiteHeader/SiteFooter 命名导出；props 都带 config: SiteConfig 与可选
+// currentPath（静态兜底）；aria-current 用 usePathname 求得，不依赖每页传参；
+// config.nav 渲染页眉导航条；config.brandLogo 画成 <img className="brand-logo">；
+// config.footerGroups 与 footerNote 渲染页脚；每页第一条是跳到正文的 skip link。
+// 冻结文案（config.footerNote）一律经本站共用的渲染器 inline() 输出，不裸排。
+import { usePathname } from "next/navigation";
+import type { SiteConfig } from "../../lib/site-config";
+import { footerRights, uiStringsFor } from "../../lib/ui-strings";
+import { inline } from "./prose";
+
+function norm(path: string | null | undefined): string {
+  const p = (path ?? "").replace(/\/+$/, "");
   return p === "" ? "/" : p;
 }
 
-export function SiteHeader({ route = "" }: { route?: string }) {
-  const nav = siteConfig.nav;
-  const brand = nav[0] ?? { label: "徒步时间计算器", href: "/" };
-  const rest = nav.slice(1);
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const here = norm(pathname ?? currentPath);
+  const t = uiStringsFor(config.language);
+  const brand = config.nav[0] ?? { label: config.brandName, href: "/" };
+  const links = config.nav.slice(1);
   return (
     <header className="site-header">
       <a className="skip-link" href="#main">
-        {uiStrings.skipLink}
+        {t.skipLink}
       </a>
       <div className="wrap header-row">
-        <a className="brand" href={brand.href} aria-current={norm(brand.href) === norm(route) ? "page" : undefined}>
-          {siteConfig.brandLogo ? (
-            // 方角等号方标：纯装饰，站点名已可读
-            <img src={siteConfig.brandLogo} alt="" width={28} height={28} className="brand-mark" />
+        <a className="brand" href={brand.href} aria-current={norm(brand.href) === here ? "page" : undefined}>
+          {config.brandLogo ? (
+            // 方角等高线方标：纯装饰，站点名已可读
+            <img src={config.brandLogo} alt="" width={28} height={28} className="brand-logo" />
           ) : null}
           <span className="brand-name">{brand.label}</span>
         </a>
-        <nav className="site-nav" aria-label={uiStrings.navLabel}>
-          {rest.map((item) => (
+        <nav className="site-nav" aria-label={t.navLabel}>
+          {links.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              aria-current={norm(item.href) === norm(route) ? "page" : undefined}
+              aria-current={norm(item.href) === here ? "page" : undefined}
             >
               {item.label}
             </a>
@@ -43,9 +51,12 @@ export function SiteHeader({ route = "" }: { route?: string }) {
   );
 }
 
-export function SiteFooter({ route = "" }: { route?: string }) {
-  const groups = siteConfig.footerGroups ?? [];
-  const brand = siteConfig.nav[0] ?? { label: "徒步时间计算器", href: "/" };
+export function SiteFooter({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
+  const here = norm(pathname ?? currentPath);
+  const t = uiStringsFor(config.language);
+  const groups = config.footerGroups ?? [];
+  const brand = config.nav[0] ?? { label: config.brandName, href: "/" };
   return (
     <footer className="site-footer">
       <div className="wrap footer-grid">
@@ -55,7 +66,7 @@ export function SiteFooter({ route = "" }: { route?: string }) {
             <ul>
               {group.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} aria-current={norm(link.href) === norm(route) ? "page" : undefined}>
+                  <a href={link.href} aria-current={norm(link.href) === here ? "page" : undefined}>
                     {link.label}
                   </a>
                 </li>
@@ -66,8 +77,8 @@ export function SiteFooter({ route = "" }: { route?: string }) {
       </div>
       <div className="wrap footer-small">
         <p className="footer-rights">{footerRights(new Date().getFullYear(), brand.label)}</p>
-        {siteConfig.footerNote ? <p className="footer-note">{siteConfig.footerNote}</p> : null}
-        <p className="footer-made">{uiStrings.footerMade}</p>
+        {config.footerNote ? <p className="footer-note">{inline(config.footerNote, "note")}</p> : null}
+        <p className="footer-made">{t.footerMade}</p>
       </div>
     </footer>
   );

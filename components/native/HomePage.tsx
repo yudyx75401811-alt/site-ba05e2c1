@@ -207,13 +207,13 @@ export function HomePage({ route, content, config }: Props) {
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader route={route.path} />
+      <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="hero-band">
           <div className="wrap hero-grid">
             <div className="hero-copy">
               <h1>{content.h1 ?? content.title}</h1>
-              {content.heroText ? <p className="hero-lead">{content.heroText}</p> : null}
+              {content.heroText ? <p className="hero-lead">{inline(content.heroText, "hero")}</p> : null}
               {content.ctas && content.ctas.length > 0 ? (
                 <div className="hero-ctas">
                   {content.ctas.map((c) => (
@@ -255,7 +255,7 @@ export function HomePage({ route, content, config }: Props) {
           </section>
         ) : null}
       </main>
-      <SiteFooter route={route.path} />
+      <SiteFooter config={config} currentPath={route.path} />
     </>
   );
 }
