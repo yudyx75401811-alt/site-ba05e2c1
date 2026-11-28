@@ -68,8 +68,8 @@ const zh = {
     resetDefaults: "恢复默认值",
     presets: {
       dayHike: { distanceKm: "12", ascentM: "800", descentM: "800", paceKmh: "5", packKg: "8", restPerHour: "10", bufferMin: "20", startTime: "08:00", duskTime: "19:00" },
-      summit: { distanceKm: "20", ascentM: "1500", descentM: "1500", paceKmh: "4", packKg: "12", restPerHour: "15", bufferMin: "30", startTime: "06:00", duskTime: "19:00" },
-      easyLoop: { distanceKm: "6", ascentM: "300", descentM: "200", paceKmh: "5", packKg: "2", restPerHour: "5", bufferMin: "10", startTime: "09:00", duskTime: "19:00" },
+      summit: { distanceKm: "20", ascentM: "1500", descentM: "1500", paceKmh: "4", packKg: "15", restPerHour: "15", bufferMin: "30", startTime: "06:00", duskTime: "19:00" },
+      easyLoop: { distanceKm: "6", ascentM: "300", descentM: "200", paceKmh: "5", packKg: "5", restPerHour: "5", bufferMin: "10", startTime: "09:00", duskTime: "19:00" },
       imperial: { distanceKm: "12.1", ascentM: "790", descentM: "790", paceKmh: "5", packKg: "8", restPerHour: "10", bufferMin: "20", startTime: "08:00", duskTime: "19:00" },
     } as Record<string, Partial<Record<string, string>>>,
     totalLabel: "总用时（含休息与缓冲）",
