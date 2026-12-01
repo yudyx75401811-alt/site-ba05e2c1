@@ -14,6 +14,7 @@ const PAGES = [
   ["/contact/", "联系我们"],
   ["/privacy/", "隐私政策"],
   ["/terms/", "服务条款"],
+  ["/fangfa/", "奈史密斯法则"],
 ];
 const SEL = {
   distanceKm: "#distance-km", ascentM: "#ascent-m", descentM: "#descent-m",

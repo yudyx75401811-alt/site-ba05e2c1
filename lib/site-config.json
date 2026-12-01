@@ -166,6 +166,17 @@
       "navLabel": "口径对比",
       "lastModified": "2026-12-01",
       "canonical": "/duibi/"
+    },
+    {
+      "path": "/fangfa/",
+      "contentKey": "fangfa",
+      "role": "guide",
+      "title": "奈史密斯法则：怎么算、算什么、本站算给你看",
+      "description": "讲清奈史密斯法则的公式与前提：距离加累计爬升怎么折算时间，休息与负重怎么加，再用本站计算器的真实输出对照手算，给出可直接发群的行程摘要。",
+      "index": true,
+      "navLabel": "奈史密斯法则",
+      "lastModified": "2026-12-01",
+      "canonical": "/fangfa/"
     }
   ],
   "nav": [
@@ -1244,6 +1255,10 @@
         {
           "label": "口径对比",
           "href": "/duibi/"
+        },
+        {
+          "label": "奈史密斯法则",
+          "href": "/fangfa/"
         },
         {
           "label": "联系我们",
