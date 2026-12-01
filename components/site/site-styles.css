@@ -1113,6 +1113,15 @@ td.is-subtotal {
   max-width: 82ch;
   line-height: 1.7;
 }
+/* 页脚最后一行里的构建方署名 */
+.footer-credit {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.footer-credit:hover {
+  color: var(--text);
+}
 
 /* ---------- 动效：入场淡入已移除——截图落在 200–320ms 动画内会拍到一帧
    空的结果井（route-1 blank-image「empty frame div.well 326x602」的根因），
@@ -1214,11 +1223,12 @@ td.is-subtotal {
     height: 22px;
   }
   /* 四个页眉项在 390 宽仍要各占一行字：收紧字距与内边距，标签不折行 */
+  /* 链接之间留出看得见的间距：gap:0 加窄内边距会让相邻标签读成一串 */
   .site-nav {
-    gap: 0;
+    gap: 6px;
   }
   .site-nav a {
-    padding: 12px 5px;
+    padding: 12px 4px;
     font-size: 13px;
     white-space: nowrap;
   }

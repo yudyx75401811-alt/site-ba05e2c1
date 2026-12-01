@@ -16,7 +16,7 @@ import {
   fmtNumber,
   type RawInputs,
 } from "../../lib/hiking";
-import { track } from "../../lib/track";
+import { track, trackTaskError } from "../../lib/track";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 
 type ComputeResult = ReturnType<typeof computeHike>;
@@ -120,6 +120,7 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
     const ok = await copyText(result.summary);
     flash(setCopyState, ok ? "copied" : "failed");
     track("export", { kind: "summary", ok }, tags);
+    if (!ok) trackTaskError("copy_summary_failed", tags);
   }
   async function copyShare() {
     const query = encodeShare(raw);
@@ -127,6 +128,7 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
     const ok = await copyText(url);
     flash(setShareState, ok ? "copied" : "failed");
     track("export", { kind: "share-link", ok }, tags);
+    if (!ok) trackTaskError("copy_share_failed", tags);
   }
   function applyPreset(id: string) {
     const patch = t.presets[id] ?? {};

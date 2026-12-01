@@ -22,6 +22,12 @@ export function track(name: string, props: Record<string, unknown> = {}, tags: s
   }
 }
 
+// task_error：核心动作失败时上报一条，props.reason 是本站自己的短代码
+// （例如 copy_summary_failed），绝不带错误原文或访客输入。
+export function trackTaskError(reason: string, tags: string[] = []): void {
+  track("task_error", { reason }, tags);
+}
+
 // page_view：每次页面浏览上报。本标签页第一次浏览（sessionStorage 旗标）或
 // 来路是别的站点时，props 带 entrance:true；entrance 再带 returning（localStorage
 // 只记首次来访日期，非个人身份，不加 id）。存储不可用就不带对应旗标。

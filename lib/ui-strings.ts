@@ -6,6 +6,7 @@ const zh = {
   skipLink: "跳到主要内容",
   navLabel: "主导航",
   footerMade: "计算在浏览器本地完成，输入不上传。",
+  footerCredit: "由 Shipsite 构建",
   freshnessLabel: "本页数据与来源最后核对",
 
   faqTitle: "常见问题",

@@ -84,7 +84,12 @@ export function SiteFooter({ config, currentPath }: { config: SiteConfig; curren
       <div className="wrap footer-small">
         <p className="footer-rights">{footerRights(new Date().getFullYear(), brand.label)}</p>
         {config.footerNote ? <p className="footer-note">{inline(config.footerNote, "note")}</p> : null}
-        <p className="footer-made">{t.footerMade}</p>
+        <p className="footer-made">
+          {t.footerMade}{" "}
+          <a className="footer-credit" href="https://shipsite.ai" rel="noopener noreferrer">
+            {t.footerCredit}
+          </a>
+        </p>
       </div>
     </footer>
   );

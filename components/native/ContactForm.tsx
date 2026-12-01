@@ -4,6 +4,7 @@
 // 所有界面词从 lib/ui-strings.ts 由页面按语言传入；本组件不读站点配置。
 import { useState, type FormEvent } from "react";
 import type { UiStrings } from "../../lib/ui-strings";
+import { trackTaskError } from "../../lib/track";
 
 type Props = { strings: UiStrings["contact"] };
 
@@ -35,9 +36,11 @@ export function ContactForm({ strings: s }: Props) {
         form.reset();
       } else {
         setStatus(`${s.error}${s.tryAgain}`);
+        trackTaskError("contact_send_failed");
       }
     } catch {
       setStatus(`${s.error}${s.tryAgain}`);
+      trackTaskError("contact_send_failed");
     } finally {
       setSending(false);
     }
