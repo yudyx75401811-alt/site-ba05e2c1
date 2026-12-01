@@ -97,6 +97,14 @@ export function DuibiPage({ route, content, config }: Props) {
             </div>
           </section>
         ) : null}
+        {route.lastModified ? (
+          <div className="wrap">
+            <p className="page-freshness">
+              {t.freshnessLabel}：
+              <time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config} currentPath={route.path} />
     </>
