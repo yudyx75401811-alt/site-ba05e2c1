@@ -83,6 +83,7 @@
 .contact-cta {
   margin: 2px 0 8px;
   display: inline-flex;
+  border-radius: var(--radius-sm);
 }
 .contact-info-col {
   grid-area: info;
