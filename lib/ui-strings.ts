@@ -6,6 +6,7 @@ const zh = {
   skipLink: "跳到主要内容",
   navLabel: "主导航",
   footerMade: "计算在浏览器本地完成，输入不上传。",
+  freshnessLabel: "本页数据与来源最后核对",
 
   faqTitle: "常见问题",
 
@@ -127,7 +128,7 @@ const zh = {
     scarfNote: "Scarf 等效法：距离 + 7.92 × 爬升公里数（1992）",
     difficultyCalib: "难度按你的体能档校准（{tier}）：等效距离越出各档门槛即升一级。",
     difficultyLevels: ["简单", "中等", "困难", "费力", "极难"] as const,
-    sourcesUpdated: "系数与口径最后更新 2026-11",
+    sourcesUpdated: "系数版本以各来源条目所注年份为准",
     breakdownTitle: "主口径逐步拆解",
     breakdown: {
       flat: "平地 {km} 公里 ÷ {pace} km/h × 60",

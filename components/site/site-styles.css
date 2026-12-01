@@ -1243,3 +1243,13 @@ td.is-subtotal {
     margin-left: 0;
   }
 }
+
+/* ---------- 页脚前的更新标记 ---------- */
+/* 正文最后一行：本页数据与来源的核对日期，用 <time datetime> 标出语义。 */
+.page-freshness {
+  margin: 0;
+  padding-block: 8px 36px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
