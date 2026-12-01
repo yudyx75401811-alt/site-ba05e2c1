@@ -182,6 +182,12 @@ function SectionRow({ s }: { s: PageSection }) {
               ))}
             </div>
           ) : null}
+          {s.id === "assumptions" ? (
+            <p className="section-link">
+              每种口径适合什么路线、同一条路线各算什么时间，见
+              <a href="/duibi/">几种常用估时口径怎么选</a>。
+            </p>
+          ) : null}
         </div>
         <SectionMedia id={s.id} />
       </div>

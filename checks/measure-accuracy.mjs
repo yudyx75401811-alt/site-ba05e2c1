@@ -64,6 +64,7 @@ const page = await (await browser.newContext({ viewport: { width: 1440, height: 
 await page.goto(new URL("/", BASE).href, { waitUntil: "load" });
 await page.waitForSelector('[data-tool="hiking-time"]');
 
+const pick = (page, sel, v) => (sel === "#pack-kg" ? page.fill(sel, String(v)) : page.selectOption(sel, String(v)));
 const FILL = { distanceKm: "#distance-km", ascentM: "#ascent-m", descentM: "#descent-m", paceKmh: "#pace-kmh", startTime: "#start-time", duskTime: "#dusk-time" };
 const PICK = { packKg: "#pack-kg", restPerHour: "#rest-min-hour", fitness: "#fitness", descentGrade: "#descent-grade" };
 
@@ -71,7 +72,7 @@ for (const c of CASES) {
   for (const [k, sel] of Object.entries(FILL)) await page.fill(sel, String(c[k]));
   await page.fill("#buffer-min", String(c.bufferMin ?? ""));
   await ensureFold(page);
-  for (const [k, sel] of Object.entries(PICK)) await page.selectOption(sel, String(c[k]));
+  for (const [k, sel] of Object.entries(PICK)) await pick(page, sel, String(c[k]));
   const exp = recompute(c);
   const split = parseBlock(await page.locator(".ht-split").innerText(), { moving: "移动", rest: "休息", buffer: "缓冲" });
   const total = parseMinutes(await page.locator(".total").innerText());
@@ -90,9 +91,9 @@ for (const c of CASES) {
 for (const [k, sel] of Object.entries(FILL)) await page.fill(sel, String(CASES[3][k]));
 await page.fill("#buffer-min", String(CASES[3].bufferMin ?? ""));
 await ensureFold(page);
-for (const [k, sel] of Object.entries(PICK)) await page.selectOption(sel, String(CASES[3][k]));
+for (const [k, sel] of Object.entries(PICK)) await pick(page, sel, String(CASES[3][k]));
 const movingSteep = parseBlock(await page.locator(".ht-split").innerText(), { moving: "移动" }).moving;
-await page.selectOption("#descent-grade", "gentle");
+await pick(page, "#descent-grade", "gentle");
 const movingGentle = parseBlock(await page.locator(".ht-split").innerText(), { moving: "移动" }).moving;
 if (movingSteep === movingGentle && movingSteep !== null) {
   console.log(`MEASURE {"name":"descent not in main caliber","ok":true,"value":${movingSteep},"unit":"min","detail":"gentle=steep=${movingSteep}"}`);
@@ -104,8 +105,9 @@ if (movingSteep === movingGentle && movingSteep !== null) {
 for (const [k, sel] of Object.entries(FILL)) await page.fill(sel, String({ distanceKm: "6", ascentM: "300", descentM: "200", paceKmh: "5", startTime: "08:00", duskTime: "19:00" }[k]));
 await page.fill("#buffer-min", "0");
 await ensureFold(page);
-for (const [k, sel] of Object.entries(PICK)) await page.selectOption(sel, String({ packKg: "8", restPerHour: "0", bufferMin: "0", fitness: "regular", descentGrade: "gentle" }[k]));
-const methodsText = await page.locator('[data-tool="hiking-time"]').innerText();
+for (const [k, sel] of Object.entries(PICK)) await pick(page, sel, String({ packKg: "8", restPerHour: "0", bufferMin: "0", fitness: "regular", descentGrade: "gentle" }[k]));
+// 四种口径对照表在工具 region 之后的页面区块里：读整页
+const methodsText = await page.evaluate(() => document.body.innerText);
 const naismithOk = methodsText.includes("1 小时 42 分");
 if (naismithOk) console.log('MEASURE {"name":"examples table naismith row","ok":true,"value":102,"unit":"min","detail":"6 km/+300 = 1 小时 42 分 in methods panel"}');
 else fail('MEASURE {"name":"examples table naismith row","ok":false,"value":null,"unit":"min","detail":"6 km/+300 should read 1 小时 42 分"}');

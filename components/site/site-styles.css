@@ -67,7 +67,7 @@ main {
   transform: translateY(-240%);
   z-index: 80;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   font-weight: 700;
   font-size: 14px;
   padding: 10px 16px;
@@ -166,7 +166,7 @@ main {
 }
 .hero-cta.primary {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   border-color: transparent;
 }
 .hero-photo {
@@ -641,7 +641,7 @@ main {
   align-items: center;
   gap: 10px;
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   border: 0;
   border-radius: var(--radius-sm);
   padding: 12px 20px;
@@ -809,7 +809,7 @@ main {
 }
 .ht-levels span.is-active {
   background: var(--accent);
-  color: var(--accent-ink);
+  color: var(--on-accent);
   font-weight: 700;
 }
 .ht-errorband a {
@@ -1204,16 +1204,42 @@ td.is-subtotal {
 }
 @media (max-width: 560px) {
   .header-row {
-    gap: 12px;
+    gap: 8px;
   }
   .brand {
-    font-size: 17px;
+    font-size: 15px;
   }
+  .brand-logo {
+    width: 22px;
+    height: 22px;
+  }
+  /* 四个页眉项在 390 宽仍要各占一行字：收紧字距与内边距，标签不折行 */
   .site-nav {
-    gap: 4px;
+    gap: 0;
   }
   .site-nav a {
-    padding: 10px 6px;
+    padding: 12px 5px;
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 380px) {
+  .brand {
     font-size: 14px;
+  }
+  .site-nav a {
+    padding: 12px 4px;
+    font-size: 12.5px;
+  }
+}
+/* 320–359 的极窄手机：品牌一行、导航一行，四个页眉项不在屏幕外挤出 */
+@media (max-width: 359px) {
+  .header-row {
+    flex-wrap: wrap;
+  }
+  .site-nav {
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    margin-left: 0;
   }
 }

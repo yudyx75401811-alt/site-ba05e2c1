@@ -101,12 +101,14 @@ const zh = {
     methodNames: {
       naismith: "奈史密斯法则",
       langmuir: "奈史密斯＋朗缪尔",
+      "naismith-langmuir": "奈史密斯＋朗缪尔",
       tobler: "托布勒速度函数",
       din: "DIN 33466",
     } as const,
     methodNotes: {
       naismith: "平地 5 km/h，每爬升 600 米加 1 小时（1892）",
       langmuir: "在上式基础上，{side}每 300 米下降 10 分钟（{signed} 分）",
+      "naismith-langmuir": "在上式基础上，{side}每 300 米下降 10 分钟（{signed} 分）",
       tobler: "v = 6·e^(−3.5·|s+0.05|)，按上、下坡分段积分（1993）",
       din: "平地 4 km/h；取大项加其余项之和的一半（1983）",
     } as Record<string, string>,

@@ -152,9 +152,41 @@ function rateLimited(key) {
   return false;
 }
 
+// 与 migrations/0001_init.sql 相同的表结构。线上库由迁移建好；全新的 D1 实例
+// （自检、预览或刚创建的库第一次收到请求）从空库开始，所以每条写路径先做一次
+// 幂等建表，再写入真实数据。
+const SITE_SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS shipsite_contact_messages (
+    id TEXT PRIMARY KEY,
+    path TEXT,
+    payload TEXT,
+    created_at TEXT
+  )`,
+  `CREATE TABLE IF NOT EXISTS shipsite_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    path TEXT,
+    props TEXT,
+    occurred_at TEXT NOT NULL
+  )`,
+  `CREATE INDEX IF NOT EXISTS idx_shipsite_events_name ON shipsite_events (name, occurred_at)`,
+];
+let siteSchemaReady = false;
+async function ensureSiteSchema(env) {
+  if (siteSchemaReady || !env || !env.DB) return;
+  for (const sql of SITE_SCHEMA) await env.DB.prepare(sql).run();
+  siteSchemaReady = true;
+}
+
 export async function handleSiteApi(request, env) {
   const path = new URL(request.url).pathname.replace(/\/+$/, "");
   let body;
+  try {
+    await ensureSiteSchema(env);
+  } catch (err) {
+    console.error("site api schema failed", err);
+    return apiJson(request, env, { ok: false, error: "storage_failed" }, 500);
+  }
   try {
     body = await request.json();
   } catch {

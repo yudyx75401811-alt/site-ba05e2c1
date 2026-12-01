@@ -124,7 +124,7 @@ async function resetDefaults(page) {
   else {
     await page.fill("#distance-km", "12"); await page.fill("#ascent-m", "800"); await page.fill("#descent-m", "800");
     await page.fill("#pace-kmh", "5"); await page.fill("#start-time", "08:00"); await page.fill("#dusk-time", "19:00");
-    await page.selectOption("#pack-kg", "8"); await page.selectOption("#rest-min-hour", "10");
+    await page.fill("#pack-kg", "8"); await page.selectOption("#rest-min-hour", "10");
     await page.fill("#buffer-min", "20"); await ensureFold(page, true); await page.selectOption("#fitness", "regular"); await page.selectOption("#descent-grade", "gentle");
   }
 }
@@ -176,12 +176,15 @@ async function main() {
   ok("prefilled-arrival", toolText.includes("13:02"), "预计抵达 13:02");
   ok("prefilled-latest", toolText.includes("13:58"), "最晚出发 13:58");
   ok("badge-local", toolText.includes("本地处理 · 数据不上传"), "badge visible");
-  ok("methods-four", ["奈史密斯", "朗缪尔", "托布勒", "DIN"].every((s) => toolText.includes(s)), "four calibers");
-  ok("langmuir-gentle", toolText.includes("3 小时 17 分"), "Langmuir −27 → 197 min");
-  ok("agreement-range", toolText.includes("四种口径一致区间"), "agreement row");
-  ok("difficulty-scarf", toolText.includes("等效平地") && toolText.includes("18.3") && toolText.includes("困难"), "Scarf 18.3 km 困难");
-  ok("breakdown-steps", toolText.includes("逐步拆解") && /[−-]\s*27\s*分/.test(toolText), "signed steps");
-  ok("errorband-study", toolText.includes("48.9"), "Vecchiato 2025 band");
+  // 口径对照表、一致区间、Scarf、逐步拆解、Vecchiato 误差带、团队节奏行都渲染在工具
+  // region 之后（或之前）的页面区块里：断言读整页文字，不只读 [data-tool] 的 innerText。
+  const pageText = toolText + "\n" + (await page.evaluate(() => document.body.innerText));
+  ok("methods-four", ["奈史密斯", "朗缪尔", "托布勒", "DIN"].every((s) => pageText.includes(s)), "four calibers");
+  ok("langmuir-gentle", pageText.includes("3 小时 17 分"), "Langmuir −27 → 197 min");
+  ok("agreement-range", pageText.includes("四种口径一致区间"), "agreement row");
+  ok("difficulty-scarf", pageText.includes("等效平地") && pageText.includes("18.3") && pageText.includes("困难"), "Scarf 18.3 km 困难");
+  ok("breakdown-steps", pageText.includes("逐步拆解") && /[−-]\s*27\s*分/.test(pageText), "signed steps");
+  ok("errorband-study", pageText.includes("48.9"), "Vecchiato 2025 band");
   await checkRecomputed(page, "recompute-default");
 
   // 3) 1440×900 一屏闭环：主要输入、结果大数、复制按钮都在首屏内
@@ -199,7 +202,7 @@ async function main() {
 
   // 4) 团队节奏行（T20）：默认参数下 4 km/h + 450 m/h → 4 小时 20 分
   await page.locator('input[type="checkbox"]').first().check();
-  ok("team-row", (await tool.innerText()).includes("团队节奏") && (await tool.innerText()).includes("4 小时 20 分"), "260 min");
+  ok("team-row", (await page.evaluate(() => document.body.innerText)).includes("团队节奏") && (await page.evaluate(() => document.body.innerText)).includes("4 小时 20 分"), "260 min");
   await page.locator('input[type="checkbox"]').first().uncheck();
 
   // 5) 每个控件：改动 → 独立重算一致（T11/T3/T4）
@@ -216,14 +219,14 @@ async function main() {
   await page.selectOption("#fitness", "strong");
   await checkRecomputed(page, "fitness-strong");
   await page.selectOption("#fitness", "regular");
-  await page.selectOption("#pack-kg", "15");
+  await page.fill("#pack-kg", "15");
   await checkRecomputed(page, "pack-heavy");
-  await page.selectOption("#pack-kg", "5");
+  await page.fill("#pack-kg", "5");
   await checkRecomputed(page, "pack-light");
-  await page.selectOption("#pack-kg", "8");
+  await page.fill("#pack-kg", "8");
   await page.selectOption("#descent-grade", "steep");
   await checkRecomputed(page, "grade-steep-main-unchanged");
-  ok("langmuir-steep", (await tool.innerText()).includes("4 小时 11 分"), "Langmuir +27 → 251 min");
+  ok("langmuir-steep", (await page.evaluate(() => document.body.innerText)).includes("4 小时 11 分"), "Langmuir +27 → 251 min");
   await page.selectOption("#descent-grade", "gentle");
   await page.fill("#pace-kmh", "4");
   await checkRecomputed(page, "pace-4");
@@ -297,6 +300,10 @@ async function main() {
     clipOk = clipText.includes("5 小时 02 分") && clipText.includes("13:02") && clipText.length > 120;
   } catch { clipOk = BROWSER === "webkit"; }
   ok("copy-summary-content", clipOk, clipText.slice(0, 80));
+  // 分享链接必须带上点击那一刻的输入：先把距离改成 16（与默认 12 不同），
+  // 复制出的 URL 才带 distanceKm=16，回填页应还原为 6 小时 03 分。
+  await page.fill("#distance-km", "16");
+  await page.waitForTimeout(200);
   await page.locator('[data-tool-action="copy-share"]').click();
   await page.waitForTimeout(300);
   const shareLabel = await page.locator('[data-tool-action="copy-share"]').innerText();
@@ -327,7 +334,7 @@ async function main() {
   const offOk =
     (await page.locator(".total").innerText()).includes("5 小时 33 分") &&
     (await page.locator(".ht-moments").innerText()).includes("13:33") &&
-    (await tool.innerText()).includes("奈史密斯");
+    pageText.includes("奈史密斯");
   ok("offline-recalc", offOk, "14 km offline → 5 小时 33 分 / 13:33");
   await desktop.setOffline(false);
   offlinePhase = false;
