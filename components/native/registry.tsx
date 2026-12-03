@@ -9,6 +9,7 @@ import { AboutPage } from "./AboutPage";
 import { ContactPage } from "./ContactPage";
 import { DuibiPage } from "./DuibiPage";
 import { FangfaPage } from "./FangfaPage";
+import { XingchengPage } from "./XingchengPage";
 import { PrivacyPage } from "./PrivacyPage";
 import { TermsPage } from "./TermsPage";
 
@@ -28,6 +29,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/contact/": ContactPage,
   "/duibi/": DuibiPage,
   "/fangfa/": FangfaPage,
+  "/xingcheng/": XingchengPage,
   "/privacy/": PrivacyPage,
   "/terms/": TermsPage,
 };

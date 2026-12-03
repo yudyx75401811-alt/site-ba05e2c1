@@ -177,6 +177,17 @@
       "navLabel": "奈史密斯法则",
       "lastModified": "2026-12-01",
       "canonical": "/fangfa/"
+    },
+    {
+      "path": "/xingcheng/",
+      "contentKey": "xingcheng",
+      "role": "guide",
+      "title": "徒步能不能一天走完？距离、爬升、日长与折返判断",
+      "description": "判断单日徒步能不能一天走完：用总距离、累计爬升、路况与日长四个数字估算总用时，给出出发前自查清单、三条典型路线演算和最晚折返原则，再输入计算器直接得结果。",
+      "index": true,
+      "navLabel": "能否一天走完",
+      "lastModified": "2026-12-03",
+      "canonical": "/xingcheng/"
     }
   ],
   "nav": [
@@ -1259,6 +1270,10 @@
         {
           "label": "奈史密斯法则",
           "href": "/fangfa/"
+        },
+        {
+          "label": "能否一天走完",
+          "href": "/xingcheng/"
         },
         {
           "label": "联系我们",

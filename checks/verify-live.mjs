@@ -15,6 +15,7 @@ const PAGES = [
   ["/privacy/", "隐私政策"],
   ["/terms/", "服务条款"],
   ["/fangfa/", "奈史密斯法则"],
+  ["/xingcheng/", "徒步能不能一天走完"],
 ];
 const SEL = {
   distanceKm: "#distance-km", ascentM: "#ascent-m", descentM: "#descent-m",
