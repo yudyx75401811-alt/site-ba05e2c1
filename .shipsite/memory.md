@@ -14,6 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
+- 2026-12-09 · 2026-12-09 策略师决定项 strat-2026-12-09-1af9aec2（原判「奈史密斯法则」新页与 /fangfa/ 重复）按规则改为补强 /fangfa/：已在 content/fangfa.json faq 追加两条真实 FAQ（下山修正＝奈史密斯-朗缪尔、误差约一小时上下），其余内容未动。不要再为该决定项建新页。 — why: owner 明确改为补强该页；重复建页会被判与 /fangfa/ 重复。 (from run_56022e72-86a)
 - 2026-12-01 · /fangfa/（奈史密斯法则指南）已建：components/native/FangfaPage.tsx 按 content/fangfa.json 原样渲染，入页脚「本站」组、sitemap（index true）与 checks/verify-live.mjs。内页路由 title 必须带 PRD 路由表目标关键词原文（含空格），且 /duibi/、/fangfa/ 与首页一样用 route.lastModified 渲染 pag — why: PRD 原把 /fangfa/ 列为「上线后待建」；本次 run_ead11294 被 content-keyword-placement（title 缺「徒步时间计算器 哪个好」的空格）与 content-freshness（无可见更新标记）拦下后按 PRD 路由表修复。 (from run_ead11294-cf8)
 - 2026-11-28 · Maker chose build: On / : the hiking-time tool is an executable, bindable surface — its container renders data-capability="hiking-time" in the served HTML so the real-use script a — why: QA run_f9d5df0e-885 blocked with 9 findings that all sit in the built home page: the engine is proven correct (measure-accuracy and offline checks pass) but the page never emits the platform's data-capability attribute, pack-kg violates too (from run_f9d5df0e-885)
 - 2026-11-28 · 首屏是"破晓算台"：参数列 → 64px 金色等号 → 结果井，结果井是页面上唯一亮着的面；照片只在 700px 以上作为标题带右半出现，手机上收起，保证第一组输入在首屏上半部。 — why: 品类里五家竞品把首屏做成参数表或三张公式卡，访客要的是"几个数字进、一个时间出"；把结果提成首屏唯一的主体，并用一条日照带承载最晚出发与天黑余量（ev_034、ev_042 都没自动给出）。 (from run_916add6e-77b-design)
