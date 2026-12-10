@@ -221,7 +221,7 @@ export function HomePage({ route, content, config }: Props) {
             </figure>
           </div>
         </section>
-        <section className="tool-zone">
+        <section className="tool-zone" id="tool">
           <div className="wrap">
             <HikingTimeTool strings={t} tags={[]} />
           </div>
@@ -229,6 +229,13 @@ export function HomePage({ route, content, config }: Props) {
         {content.sections.map((s) => (
           <SectionRow key={s.id} s={s} />
         ))}
+        {route.lastModified ? (
+          <div className="wrap">
+            <p className="page-freshness">
+              {t.freshnessLabel}：<time dateTime={route.lastModified}>{route.lastModified}</time>
+            </p>
+          </div>
+        ) : null}
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">
@@ -246,13 +253,14 @@ export function HomePage({ route, content, config }: Props) {
             </div>
           </section>
         ) : null}
-        {route.lastModified ? (
+        <section className="sec sec-closing" aria-label="回到计算器">
           <div className="wrap">
-            <p className="page-freshness">
-              {t.freshnessLabel}：<time dateTime={route.lastModified}>{route.lastModified}</time>
+            <p>
+              口径、前提与常见问题都在上面了。回到上方<a href="#tool">填入路线长度</a>
+              ，一分钟算出你这一天的时间。
             </p>
           </div>
-        ) : null}
+        </section>
       </main>
       <SiteFooter config={config} currentPath={route.path} />
     </>

@@ -294,7 +294,7 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
               </>
             ) : null}
           </div>
-          <div className="ht-actions">
+          <div className="ht-actions capability-actions">
             <button type="button" className="primary ht-copy" data-tool-action="copy-summary" onClick={copySummary} disabled={!result}>
               <svg className="ht-copy-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
                 <rect className="ht-copy-rect" x="9" y="9" width="11" height="11" rx="1.5" />
