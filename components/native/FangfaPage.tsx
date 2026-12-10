@@ -74,6 +74,34 @@ export function FangfaPage({ route, content, config }: Props) {
                   ))}
                 </div>
               ) : null}
+              {s.table ? (
+                <div className="table-block">
+                  <div className="table-wrap">
+                    <table className="data">
+                      {s.table.caption ? <caption>{s.table.caption}</caption> : null}
+                      <thead>
+                        <tr>
+                          {s.table.columns.map((column, index) => (
+                            <th key={index} scope="col">{column}</th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {s.table.rows.map((row, rowIndex) => (
+                          <tr key={rowIndex}>
+                            {row.cells.map((cell, cellIndex) => (
+                              <td key={cellIndex}>{inline(cell, `r${rowIndex}c${cellIndex}`)}</td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="table-note">
+                    {inline("表中数值按奈史密斯原始常数手工算出，不含负重、体能、休息与缓冲；把任一行的数字填进[首页计算器](/)，奈史密斯口径的结果应与表中一致。", `${s.id}-note`)}
+                  </p>
+                </div>
+              ) : null}
               {i === lastSection && primary ? (
                 <a className="primary hero-cta duibi-cta" href={primary.href}>
                   {primary.label}
