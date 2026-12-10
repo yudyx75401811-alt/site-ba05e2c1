@@ -33,6 +33,25 @@
       ]
     },
     {
+      "id": "assumptions",
+      "title": "计算口径与假设",
+      "body": "结果有多准，取决于公式的前提成不成立。徒步时间计算按奈史密斯法则起算：平地每小时 5 公里，每 600 米爬升加 1 小时（[英文来源：Wikipedia 的 Naismith's rule 条目](https://en.wikipedia.org/wiki/Naismith%27s_rule)，[中文说明：Wikipedia 的奈史密斯定律条目](https://zh.wikipedia.org/wiki/%E5%B0%BC%E5%8F%B2%E5%AF%86%E5%A4%AB%E5%AE%9A%E5%BE%8B)）。",
+      "items": [
+        {
+          "title": "适合正常体能与正常路况",
+          "body": "法则假设装备齐全、身体健康的普通徒步者，走清晰的山间步道。碎石坡、泥泞、雪面都会让实际用时更长。"
+        },
+        {
+          "title": "天气、路况与疲劳不在公式里",
+          "body": "结果不含天气、路况与疲劳的影响，不保证实际抵达时刻。炎热、大风或连续爬坡后的疲惫，都会把差距拉大。"
+        },
+        {
+          "title": "法则已经用了近百年",
+          "body": "奈史密斯在 1936 年提出的这组系数，至今仍是各国徒步估时的主流基准，本站在此基础上叠加负重、休息与缓冲。"
+        }
+      ]
+    },
+    {
       "id": "trip-summary",
       "title": "算完直接发群：一份行程摘要",
       "body": "定路线容易，向队友交代时间难。结果算完点「复制行程摘要」，得到一段纯文本；点「复制分享链接」，得到一个带着全部参数的网址，队友打开就是同一组结果。",
@@ -50,6 +69,24 @@
           "body": "摘要末行写明步速、负重、休息与缓冲，并注明浏览器本地计算、输入不上传。队友发现条件不符，可以回来改参数重算。"
         }
       ]
+    },
+    {
+      "id": "examples",
+      "title": "示例：同样的公式手算给你看",
+      "body": "下表用默认参数（平地每小时 5 公里、每 600 米爬升加 1 小时）手工算出几条常见单日徒步路线的移动用时，不含休息与缓冲，供你核对工具结果。",
+      "table": {
+        "caption": "默认步速下的移动用时示例（8:00 出发，不含休息与缓冲）",
+        "columns": ["路线长度（公里）", "累计爬升（米）", "移动用时", "8:00 出发的预计抵达时间"],
+        "rows": [
+          { "cells": ["6", "300", "1 小时 42 分", "9:42"], "status": "working", "recordKey": "example-6km-300m", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" },
+          { "cells": ["8", "0", "1 小时 36 分", "9:36"], "status": "working", "recordKey": "example-8km-flat", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" },
+          { "cells": ["10", "600", "3 小时", "11:00"], "status": "working", "recordKey": "example-10km-600m", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" },
+          { "cells": ["14", "1000", "4 小时 28 分", "12:28"], "status": "working", "recordKey": "example-14km-1000m", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" },
+          { "cells": ["16", "800", "4 小时 32 分", "12:32"], "status": "working", "recordKey": "example-16km-800m", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" },
+          { "cells": ["20", "1500", "6 小时 30 分", "14:30"], "status": "working", "recordKey": "example-20km-1500m", "observedAt": "2026-11-28", "sourceUrl": "https://en.wikipedia.org/wiki/Naismith%27s_rule" }
+        ],
+        "lastCheckedAt": "2026-11-28"
+      }
     }
   ],
   "faq": [

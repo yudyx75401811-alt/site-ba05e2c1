@@ -1,4 +1,40 @@
 {
+  "/images/alpine-lake-trail.jpg": {
+    "width": 2560,
+    "height": 1707,
+    "variants": [
+      {
+        "src": "/images/derived/alpine-lake-trail.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/alpine-lake-trail.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/alpine-lake-trail.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/alpine-lake-trail.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/alpine-lake-trail.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/alpine-lake-trail.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/alpine-meadow-trail.jpg": {
     "width": 1920,
     "height": 1280,
@@ -30,6 +66,42 @@
       },
       {
         "src": "/images/derived/alpine-meadow-trail.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/forest-path.jpg": {
+    "width": 2437,
+    "height": 4332,
+    "variants": [
+      {
+        "src": "/images/derived/forest-path.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/forest-path.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/forest-path.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/forest-path.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/forest-path.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/forest-path.w1440.webp",
         "width": 1440,
         "format": "webp"
       }
@@ -195,6 +267,42 @@
       }
     ]
   },
+  "/images/ridge-walk.jpg": {
+    "width": 2121,
+    "height": 1414,
+    "variants": [
+      {
+        "src": "/images/derived/ridge-walk.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ridge-walk.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ridge-walk.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/ridge-walk.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/ridge-walk.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/ridge-walk.w1440.webp",
+        "width": 1440,
+        "format": "webp"
+      }
+    ]
+  },
   "/images/rocky-trail.jpg": {
     "width": 867,
     "height": 1300,
@@ -207,6 +315,42 @@
       {
         "src": "/images/derived/rocky-trail.w480.webp",
         "width": 480,
+        "format": "webp"
+      }
+    ]
+  },
+  "/images/sky-rim-hikers.jpg": {
+    "width": 2000,
+    "height": 1353,
+    "variants": [
+      {
+        "src": "/images/derived/sky-rim-hikers.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sky-rim-hikers.w960.avif",
+        "width": 960,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sky-rim-hikers.w1440.avif",
+        "width": 1440,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/sky-rim-hikers.w480.webp",
+        "width": 480,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/sky-rim-hikers.w960.webp",
+        "width": 960,
+        "format": "webp"
+      },
+      {
+        "src": "/images/derived/sky-rim-hikers.w1440.webp",
+        "width": 1440,
         "format": "webp"
       }
     ]
