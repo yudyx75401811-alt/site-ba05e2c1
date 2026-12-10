@@ -72,8 +72,8 @@
     ]
   },
   "/images/forest-path.jpg": {
-    "width": 2437,
-    "height": 4332,
+    "width": 1200,
+    "height": 2133,
     "variants": [
       {
         "src": "/images/derived/forest-path.w480.avif",
@@ -86,11 +86,6 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/forest-path.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/forest-path.w480.webp",
         "width": 480,
         "format": "webp"
@@ -98,11 +93,6 @@
       {
         "src": "/images/derived/forest-path.w960.webp",
         "width": 960,
-        "format": "webp"
-      },
-      {
-        "src": "/images/derived/forest-path.w1440.webp",
-        "width": 1440,
         "format": "webp"
       }
     ]
@@ -268,8 +258,8 @@
     ]
   },
   "/images/ridge-walk.jpg": {
-    "width": 2121,
-    "height": 1414,
+    "width": 2000,
+    "height": 1333,
     "variants": [
       {
         "src": "/images/derived/ridge-walk.w480.avif",
