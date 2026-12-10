@@ -11,10 +11,14 @@ export function PrivacyPage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <article className="doc-article">
-          <div className="wrap doc-col">
+        <section className="page-head">
+          <div className="wrap">
             <h1 className="doc-h1">{content.h1 ?? content.title}</h1>
             {content.heroText ? <p className="doc-lead">{inline(content.heroText, "hero")}</p> : null}
+          </div>
+        </section>
+        <article className="doc-article">
+          <div className="wrap doc-col">
             {content.sections.map((s) => (
               <section className="doc-sec" id={s.id} key={s.id}>
                 <h2>{s.title}</h2>

@@ -7,6 +7,7 @@
 
 /* ---------- tokens 补充（状态色与常用透明度） ---------- */
 :root {
+  --space-section: clamp(36px, 4vw, 58px);
   --bad: #e8927d;
   --warn: #e6b45e;
   --ok: #8cc9a4;
@@ -186,7 +187,7 @@ main {
 
 /* ---------- 算台 ---------- */
 .tool-zone {
-  padding-top: clamp(14px, 2.2vw, 26px);
+  padding-top: var(--space-section);
 }
 .ht-root {
   background: none;
@@ -830,8 +831,22 @@ td.is-subtotal {
 }
 
 /* ---------- 内容区块 ---------- */
+/* 标题与导语按短语断行，正文按语义断行：避免孤行（reading-rhythm）。 */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+/* 口径/示例这类整幅表格段：正文没有并排内容时居中成 80ch 列，不留半屏空白。 */
+.sec-tone .sec-body {
+  margin-inline: auto;
+}
 .sec {
-  padding-block: clamp(34px, 4.6vw, 60px);
+  padding-block: calc(var(--space-section) * 0.75);
 }
 .sec-tone {
   background: var(--surface);
