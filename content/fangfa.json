@@ -133,12 +133,12 @@
           {
             "cells": [
               "10",
-              "600",
-              "3 小时",
-              "11:00"
+              "300",
+              "2 小时 30 分",
+              "10:30"
             ],
             "status": "working",
-            "recordKey": "example-10km-600m",
+            "recordKey": "example-10km-300m",
             "observedAt": "2026-11-28"
           },
           {
@@ -154,24 +154,24 @@
           },
           {
             "cells": [
-              "16",
-              "800",
-              "4 小时 32 分",
-              "12:32"
+              "8",
+              "600",
+              "2 小时 36 分",
+              "10:36"
             ],
             "status": "working",
-            "recordKey": "example-16km-800m",
+            "recordKey": "example-8km-600m",
             "observedAt": "2026-11-28"
           },
           {
             "cells": [
               "20",
-              "1500",
-              "6 小时 30 分",
-              "14:30"
+              "300",
+              "4 小时 30 分",
+              "12:30"
             ],
             "status": "working",
-            "recordKey": "example-20km-1500m",
+            "recordKey": "example-20km-300m",
             "observedAt": "2026-11-28"
           }
         ]
