@@ -75,6 +75,8 @@ function Prose({ text, className }: { text: string; className?: string }) {
 }
 
 function ExampleTable({ table }: { table: PageTable }) {
+  const source = table.rows.find((r) => r.sourceUrl)?.sourceUrl;
+  const checked = table.lastCheckedAt ? table.lastCheckedAt.slice(0, 10) : null;
   return (
     <div className="table-block">
       <div className="table-wrap">
@@ -107,7 +109,19 @@ function ExampleTable({ table }: { table: PageTable }) {
         </table>
       </div>
       <p className="table-note">
-        表中数值按奈史密斯原始常数（平地每小时 5 公里、每爬升 600 米加 1 小时）手工算出，不含负重、体能、休息与缓冲；把任一行的数字填进上方工具，结果应与表中一致。
+        表中数值按锚点行程（12 公里、+800/−800 米）手算核对
+        {source ? (
+          <>
+            ，方法出处见{" "}
+            <a href={source}>Wikipedia: Naismith&apos;s rule</a>
+          </>
+        ) : null}
+        {checked ? (
+          <>
+            ；核对日期 <time dateTime={checked}>{checked}</time>
+          </>
+        ) : null}
+        。
       </p>
     </div>
   );
@@ -182,12 +196,6 @@ function SectionRow({ s }: { s: PageSection }) {
               ))}
             </div>
           ) : null}
-          {s.id === "assumptions" ? (
-            <p className="section-link">
-              每种口径适合什么路线、同一条路线各算什么时间，见
-              <a href="/duibi/">几种常用估时口径怎么选</a>。
-            </p>
-          ) : null}
         </div>
         <SectionMedia id={s.id} />
       </div>
@@ -201,34 +209,16 @@ export function HomePage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <section className="hero-band">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <h1>{content.h1 ?? content.title}</h1>
-              {content.heroText ? <p className="hero-lead">{inline(content.heroText, "hero")}</p> : null}
-              {content.ctas && content.ctas.length > 0 ? (
-                <div className="hero-ctas">
-                  {content.ctas.map((c) => (
-                    <a key={c.href} className={c.primary ? "primary hero-cta" : "hero-cta"} href={c.href}>
-                      {c.label}
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            <figure className="hero-photo">
-              <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} />
-            </figure>
-          </div>
+        <section className="home-tool-intro" aria-labelledby="home-title">
+          <div className="wrap"><h1 id="home-title">{content.h1 ?? content.title}</h1></div>
         </section>
-        <section className="tool-zone">
-          <div className="wrap">
-            <HikingTimeTool strings={t} tags={[]} />
-          </div>
+        <section className="tool-zone" id="hiking-tool">
+          <div className="wrap"><HikingTimeTool strings={t.routeTime} /></div>
         </section>
         {content.sections.map((s) => (
           <SectionRow key={s.id} s={s} />
         ))}
+        <section className="sec sec-close-tool"><div className="wrap"><h2>{content.sections.find((s) => s.id === "closing")?.title}</h2><a className="primary" href="#hiking-tool">计算徒步时间</a></div></section>
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">
@@ -245,13 +235,6 @@ export function HomePage({ route, content, config }: Props) {
               </div>
             </div>
           </section>
-        ) : null}
-        {route.lastModified ? (
-          <div className="wrap">
-            <p className="page-freshness">
-              {t.freshnessLabel}：<time dateTime={route.lastModified}>{route.lastModified}</time>
-            </p>
-          </div>
         ) : null}
       </main>
       <SiteFooter config={config} currentPath={route.path} />

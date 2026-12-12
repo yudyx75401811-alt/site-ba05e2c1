@@ -6,11 +6,13 @@
     "/images/ridge-dawn.png",
     "/images/rocky-trail.jpg",
     "/images/vision-manifest.json",
-    "/images/ridge-trail-panorama.jpg",
-    "/images/alpine-meadow-trail.jpg",
-    "/images/switchback-trail.jpg",
-    "/images/summit-hiker-view.jpg",
-    "/images/trail-hikers.jpg"
+    "/images/entities/naismith-ex-5km-0m.svg",
+    "/images/entities/naismith-ex-10km-600m.svg",
+    "/images/entities/naismith-ex-15km-1200m.svg",
+    "/images/entities/naismith-ex-8km-800m.svg",
+    "/images/entities/coordlab-hike-time-2026-11-28.svg",
+    "/images/entities/own-tool-prd-compare.svg",
+    "/images/entities/naismith-general.svg"
   ],
   "missing": []
 }

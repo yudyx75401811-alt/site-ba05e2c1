@@ -58,11 +58,6 @@ export function AboutPage({ route, content, config }: Props) {
                     <h2>{s.title}</h2>
                   </div>
                   <Prose text={s.body} className="sec-body" />
-                  {s.id === "how-it-calculates" ? (
-                    <p className="section-link">
-                      几种常用估时口径放在一起比：<a href="/duibi/">五种口径对照与适用路线</a>。
-                    </p>
-                  ) : null}
                   {ri === lastRow && si === row.length - 1 && cta ? (
                     <a className="primary about-cta" href={cta.href}>
                       {cta.label}

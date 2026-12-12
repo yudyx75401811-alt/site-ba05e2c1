@@ -67,7 +67,7 @@ main {
   transform: translateY(-240%);
   z-index: 80;
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-ink);
   font-weight: 700;
   font-size: 14px;
   padding: 10px 16px;
@@ -166,7 +166,7 @@ main {
 }
 .hero-cta.primary {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-ink);
   border-color: transparent;
 }
 .hero-photo {
@@ -204,8 +204,6 @@ main {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1.06fr);
   align-items: stretch;
-  /* 工具的可见边界：全部控件（参数、结果、示例、折叠）都在这一个框里 */
-  border: 1px solid var(--edge-strong);
 }
 .ht-root .bench-params {
   display: flex;
@@ -304,17 +302,6 @@ main {
   margin: 0;
   padding: 0;
 }
-/* details 关闭时强制 body 不参与布局：否则隐藏内容仍会报出矩形，
-   把工具回路的测量尺寸撑到视口之外（tool-loop 判定的隐患）。 */
-.ht-fold:not([open]) .ht-fold-body {
-  display: none;
-}
-/* 折叠是 .bench 的网格子项：桌面自动落到第二行第一列（参数列之下，
-   与原先在参数列底部的位置一致）；手机单列时落在结果井之下。 */
-.ht-root .bench > .ht-fold {
-  margin-top: 13px;
-  align-self: start;
-}
 .ht-fold-summary {
   list-style: none;
   cursor: pointer;
@@ -367,7 +354,7 @@ main {
   border: 1px solid var(--edge);
   color: var(--text);
   border-radius: var(--radius-sm);
-  min-height: 40px;
+  min-height: 36px;
   padding: 6px 12px;
   font: inherit;
   font-size: 13.5px;
@@ -383,10 +370,10 @@ main {
   color: var(--muted);
 }
 
-/* 示例芯片与文字链接：.bench 的网格子项，横跨整个框宽 */
+/* 示例芯片与文字链接 */
 .ht-chips-row {
-  grid-column: 1 / -1;
-  margin-top: 12px;
+  margin-top: 14px;
+
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -402,7 +389,7 @@ main {
   color: var(--text);
   border-radius: 999px;
   padding: 0 14px;
-  min-height: 40px;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
   font-size: 14px;
@@ -431,12 +418,6 @@ main {
 .ht-textlink:hover {
   color: var(--text);
 }
-.ht-example-credit {
-  grid-column: 1 / -1;
-  margin: 8px 0 0;
-  font-size: 13px;
-  color: var(--muted);
-}
 
 /* 结果井 */
 .ht-well-head {
@@ -456,7 +437,7 @@ main {
   font-size: clamp(38px, 3.6vw, 54px);
   line-height: 1.05;
   font-weight: 700;
-  color: var(--accent);
+  color: #795000;
   font-variant-numeric: tabular-nums;
 }
 .ht-formula {
@@ -641,7 +622,7 @@ main {
   align-items: center;
   gap: 10px;
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-ink);
   border: 0;
   border-radius: var(--radius-sm);
   padding: 12px 20px;
@@ -764,30 +745,6 @@ main {
   height: 18px;
   accent-color: var(--accent);
 }
-/* 基础样式给所有 input 设了 appearance:none + min-height:48px，
-   复选框会变成一个既看不见勾、又撑到 48px 的空框——点击切换毫无可见变化。
-   这里还原成一个看得见勾选状态的自绘复选框。 */
-.ht-toggle input[type="checkbox"] {
-  appearance: none;
-  width: 20px;
-  height: 20px;
-  min-height: 0;
-  flex: 0 0 auto;
-  padding: 0;
-  border: 1.5px solid var(--edge-strong);
-  border-radius: 5px;
-  background-color: var(--input);
-  background-image: none;
-  cursor: pointer;
-}
-.ht-toggle input[type="checkbox"]:checked {
-  border-color: var(--accent);
-  background-color: var(--accent);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5 6.5 12 13 4.5' fill='none' stroke='%23102417' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-size: 13px 13px;
-  background-position: center;
-  background-repeat: no-repeat;
-}
 .ht-difficulty,
 .ht-breakdown,
 .ht-errorband {
@@ -809,7 +766,7 @@ main {
 }
 .ht-levels span.is-active {
   background: var(--accent);
-  color: var(--on-accent);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 .ht-errorband a {
@@ -818,7 +775,7 @@ main {
 .ht-sources {
   margin: 0;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text);
 }
 .ht-sources b {
   color: var(--text);
@@ -1017,7 +974,11 @@ td.is-subtotal {
 
 /* 问答段 */
 .faq-wrap {
-  max-width: 860px;
+  max-width: 1136px;
+  margin-inline: auto;
+}
+.page-head-photo figcaption {
+  color: #376276 !important;
 }
 .faq-list {
   margin-top: 8px;
@@ -1113,22 +1074,38 @@ td.is-subtotal {
   max-width: 82ch;
   line-height: 1.7;
 }
-/* 页脚最后一行里的构建方署名 */
-.footer-credit {
-  color: var(--muted);
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.footer-credit:hover {
-  color: var(--text);
-}
 
-/* ---------- 动效：入场淡入已移除——截图落在 200–320ms 动画内会拍到一帧
-   空的结果井（route-1 blank-image「empty frame div.well 326x602」的根因），
-   结果必须随页面即刻可见。条形缓动保留：行内标签与数值始终在，条只是变长。 ---------- */
+/* ---------- 动效（结果淡入 300ms、条形缓动 1.1s；系统减动效时直接呈现） ---------- */
 @media (prefers-reduced-motion: no-preference) {
+  .hero-copy h1,
+  .hero-lead {
+    animation: dawn-rise 200ms ease-out both;
+  }
+  .hero-photo {
+    animation: dawn-in 320ms ease-out both;
+  }
+  .ht-root .well > * {
+    animation: well-in 300ms ease-out both;
+  }
   .ht-split-bar i {
     animation: bar-grow 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+@keyframes dawn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes dawn-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes well-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
 }
 @keyframes bar-grow {
@@ -1147,52 +1124,20 @@ td.is-subtotal {
 
 /* ---------- 手机 ---------- */
 @media (max-width: 700px) {
-  /* 手机首屏（390x844）：标题带收成一行、照片与导语收起，参数列收紧；
-     公式行与日照带在手机收起（时刻数字仍在），
-     总用时/预计抵达/最晚出发必须整体落在首屏内。 */
-  .hero-band { padding-block: 8px 6px; }
-  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  /* 手机首屏：标题带收成一段、照片收起，工具的第一组输入进上半屏 */
+  .hero-band { padding-block: 12px 10px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: 2px; }
   .hero-photo { display: none; }
-  .hero-copy h1 { font-size: 19px; margin-bottom: 0; }
-  .hero-lead { display: none; }
-  .hero-ctas { margin-top: 8px; gap: 10px; }
+  .hero-copy h1 { font-size: 23px; margin-bottom: 0; }
+  .hero-lead { font-size: 13.5px; line-height: 1.6; }
+  .hero-ctas { margin-top: 10px; gap: 10px; }
   .hero-cta { min-height: 40px; padding: 8px 14px; font-size: 14px; }
-  .tool-zone { padding-top: 0; }
+  .tool-zone { padding-top: 6px; }
   .ht-badge { font-size: 12px; white-space: nowrap; }
-  .bench-params { gap: 3px; }
-  .ht-root .ht-field input,
-  .ht-root .ht-field select { min-height: 42px; }
-  .ht-field { gap: 2px; }
-  .ht-field > label { font-size: 12px; line-height: 1.25; }
+  .bench-params { gap: 10px; }
   .ht-root .bench { grid-template-columns: minmax(0, 1fr); }
-  .ht-root .eq { padding: 0; font-size: 26px; }
-  .ht-grid2,
-  .ht-grid3 { gap: 3px 10px; }
-  .ht-grid3 { grid-template-columns: 1fr 1fr; }
-  /* 每小时休息的选项文字长，独占一整行，不与数字输入挤半栏 */
-  .ht-grid3 > .ht-field:nth-child(3) { grid-column: 1 / -1; }
-  .ht-root .bench-params input,
-  .ht-root .bench-params select { min-height: 42px; padding: 6px 10px; }
-  .ht-root .bench-params select { padding-right: 32px; background-position: right 10px center; }
-  /* 空态提示收起；错误态仍完整可见 */
-  .ht-field > .ht-hint { display: none; }
-  .ht-field.is-error > .ht-hint { display: block; }
-  .ht-fold-summary { min-height: 38px; font-size: 13.5px; }
-  .ht-chips-row { margin-top: 8px; }
-  .ht-root .well { padding: 6px 14px; gap: 5px; }
-  .ht-root .total { font-size: 33px; line-height: 1.15; }
-  .ht-split { gap: 5px; }
-  .ht-split-label,
-  .ht-split-row b { font-size: 12.5px; }
-  .ht-formula { display: none; }
-  .ht-band { display: none; }
+  .ht-root .eq { padding: 4px 0; font-size: 44px; }
   .ht-band-labels span { font-size: 11.5px; }
-  /* 时刻三卡压成一行，第三格加宽让「5 小时 58 分」不换行 */
-  .ht-moments { grid-template-columns: 1fr 1fr 1.35fr; gap: 6px; }
-  .ht-moment { padding: 4px 8px; }
-  .ht-moment span { font-size: 11.5px; }
-  .ht-moment b { font-size: 15px; white-space: nowrap; }
-  .ht-actions { padding-top: 2px; }
 }
 @media (max-width: 860px) {
   .duo {
@@ -1213,53 +1158,16 @@ td.is-subtotal {
 }
 @media (max-width: 560px) {
   .header-row {
-    gap: 8px;
+    gap: 12px;
   }
   .brand {
-    font-size: 15px;
+    font-size: 17px;
   }
-  .brand-logo {
-    width: 22px;
-    height: 22px;
-  }
-  /* 四个页眉项在 390 宽仍要各占一行字：收紧字距与内边距，标签不折行 */
-  /* 链接之间留出看得见的间距：gap:0 加窄内边距会让相邻标签读成一串 */
   .site-nav {
-    gap: 6px;
+    gap: 0;
   }
   .site-nav a {
-    padding: 12px 4px;
-    font-size: 13px;
-    white-space: nowrap;
-  }
-}
-@media (max-width: 380px) {
-  .brand {
+    padding: 10px 6px;
     font-size: 14px;
   }
-  .site-nav a {
-    padding: 12px 4px;
-    font-size: 12.5px;
-  }
-}
-/* 320–359 的极窄手机：品牌一行、导航一行，四个页眉项不在屏幕外挤出 */
-@media (max-width: 359px) {
-  .header-row {
-    flex-wrap: wrap;
-  }
-  .site-nav {
-    flex: 1 0 100%;
-    justify-content: flex-start;
-    margin-left: 0;
-  }
-}
-
-/* ---------- 页脚前的更新标记 ---------- */
-/* 正文最后一行：本页数据与来源的核对日期，用 <time datetime> 标出语义。 */
-.page-freshness {
-  margin: 0;
-  padding-block: 8px 36px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
 }

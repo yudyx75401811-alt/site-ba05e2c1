@@ -6,11 +6,9 @@
 // config.nav 渲染页眉导航条；config.brandLogo 画成 <img className="brand-logo">；
 // config.footerGroups 与 footerNote 渲染页脚；每页第一条是跳到正文的 skip link。
 // 冻结文案（config.footerNote）一律经本站共用的渲染器 inline() 输出，不裸排。
-import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { footerRights, uiStringsFor } from "../../lib/ui-strings";
-import { trackPageView } from "../../lib/track";
 import { inline } from "./prose";
 
 function norm(path: string | null | undefined): string {
@@ -20,10 +18,6 @@ function norm(path: string | null | undefined): string {
 
 export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
   const pathname = usePathname();
-  // 每次页面浏览上报一次 page_view（entrance 旗标见 trackPageView）。
-  useEffect(() => {
-    trackPageView();
-  }, [pathname]);
   const here = norm(pathname ?? currentPath);
   const t = uiStringsFor(config.language);
   const brand = config.nav[0] ?? { label: config.brandName, href: "/" };
@@ -84,12 +78,7 @@ export function SiteFooter({ config, currentPath }: { config: SiteConfig; curren
       <div className="wrap footer-small">
         <p className="footer-rights">{footerRights(new Date().getFullYear(), brand.label)}</p>
         {config.footerNote ? <p className="footer-note">{inline(config.footerNote, "note")}</p> : null}
-        <p className="footer-made">
-          {t.footerMade}{" "}
-          <a className="footer-credit" href="https://shipsite.ai" rel="noopener noreferrer">
-            {t.footerCredit}
-          </a>
-        </p>
+        <p className="footer-made">{t.footerMade}</p>
       </div>
     </footer>
   );
