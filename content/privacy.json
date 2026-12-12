@@ -1,29 +1,45 @@
 {
-  "title": "隐私说明｜徒步时间计算器如何处理信息",
-  "description": "了解使用徒步时间计算器时，输入信息如何处理、如何提出隐私或删除请求。",
-  "h1": "隐私说明｜徒步时间计算器",
-  "heroText": "本说明介绍使用徒步时间计算器时信息处理的一般方式；如有具体隐私疑问，可通过联系表单提出。",
+  "title": "隐私政策 — 徒步时间计算器",
+  "description": "徒步时间计算器 的隐私政策：数据实践、承诺与联系方式。",
+  "h1": "隐私政策",
+  "heroText": "本页说明 徒步时间计算器 的隐私政策。最后更新见页脚版权年份；实践如有变更会先更新本页。",
   "ctas": [],
   "sections": [
     {
-      "id": "inputs",
-      "title": "计算输入",
-      "body": "路线与步行参数用于生成本次时间估算。根据现有产品说明，计算在浏览器中完成；本站没有关于服务器保存这些输入的已确认说明，因此不对保存期限或删除机制作额外承诺。"
+      "id": "data-categories",
+      "title": "我们收集哪些数据",
+      "body": "本站处理以下类别的数据：What a visitor gives the tool (files, text, settings)（来源：the visitor；用途：to do the job the visitor asked for；保留：only for the request; not kept after it unless the visitor saves it；处理方：the visitor's own browser；法律依据：contract）。超出所述范围的个人数据不会被收集。 为了解哪些页面对访客有用，正式站会以汇总方式统计页面浏览和点击次数。统计不使用 Cookie、不使用访客或会话标识、不读取或写入你设备上的任何存储，各次记录互不关联，也无法关联到你本人；浏览器发送“请勿跟踪”或“全球隐私控制”信号时不会被统计。"
     },
     {
-      "id": "requests",
-      "title": "隐私请求",
-      "body": "若你希望询问信息处理或提出删除请求，请通过[联系维护者](/contact/)页面表单说明请求内容和相关使用情境。请勿在消息中提交不必要的敏感信息。"
+      "id": "processors",
+      "title": "数据处理方",
+      "body": "处理这些数据的一方：the visitor's own browser：What a visitor gives the tool (files, text, settings)。除此之外，数据不会提供给其他任何一方。"
+    },
+    {
+      "id": "retention",
+      "title": "数据保留",
+      "body": "各类数据的保留期限：What a visitor gives the tool (files, text, settings)：only for the request; not kept after it unless the visitor saves it。期限届满后数据会被删除。"
+    },
+    {
+      "id": "rights-contact",
+      "title": "你的权利",
+      "body": "你有权了解、更正或要求删除与你相关的数据。通过本站页面提供的联系渠道提出请求，运营者会在合理时限内回应。"
+    },
+    {
+      "id": "non-affiliation",
+      "title": "非官方声明",
+      "body": "本站是独立的非官方资料站，与其所介绍的产品或商标持有者无从属、赞助或背书关系。所有商标归其各自持有者所有。"
+    },
+    {
+      "id": "your-files",
+      "title": "你的文件",
+      "body": "在你设备上运行的处理不会上传任何文件。本站只匿名记录每次处理的概况（如时长、格式、是否成功），不记录文件内容或文件名。"
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "隐私说明｜徒步时间计算器",
-    "url": "https://site.example/privacy/",
-    "publisher": {
-      "@type": "Organization",
-      "name": "徒步时间计算器"
-    }
+    "name": "隐私政策",
+    "dateModified": "2026-12-12"
   }
 }

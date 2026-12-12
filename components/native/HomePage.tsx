@@ -209,34 +209,16 @@ export function HomePage({ route, content, config }: Props) {
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
-        <section className="hero-band">
-          <div className="wrap hero-grid">
-            <div className="hero-copy">
-              <h1>{content.h1 ?? content.title}</h1>
-              {content.heroText ? <p className="hero-lead">{inline(content.heroText, "hero")}</p> : null}
-              {content.ctas && content.ctas.length > 0 ? (
-                <div className="hero-ctas">
-                  {content.ctas.map((c) => (
-                    <a key={c.href} className={c.primary ? "primary hero-cta" : "hero-cta"} href={c.href}>
-                      {c.label}
-                    </a>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-            <figure className="hero-photo">
-              <img src={HERO_PHOTO.src} alt={HERO_PHOTO.alt} />
-            </figure>
-          </div>
+        <section className="home-tool-intro" aria-labelledby="home-title">
+          <div className="wrap"><h1 id="home-title">{content.h1 ?? content.title}</h1></div>
         </section>
-        <section className="tool-zone">
-          <div className="wrap">
-            <HikingTimeTool strings={t} tags={[]} />
-          </div>
+        <section className="tool-zone" id="hiking-tool">
+          <div className="wrap"><HikingTimeTool strings={t.routeTime} /></div>
         </section>
         {content.sections.map((s) => (
           <SectionRow key={s.id} s={s} />
         ))}
+        <section className="sec sec-close-tool"><div className="wrap"><h2>{content.sections.find((s) => s.id === "closing")?.title}</h2><a className="primary" href="#hiking-tool">计算徒步时间</a></div></section>
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">

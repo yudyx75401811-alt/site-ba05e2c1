@@ -437,7 +437,7 @@ main {
   font-size: clamp(38px, 3.6vw, 54px);
   line-height: 1.05;
   font-weight: 700;
-  color: var(--accent);
+  color: #795000;
   font-variant-numeric: tabular-nums;
 }
 .ht-formula {
@@ -775,7 +775,7 @@ main {
 .ht-sources {
   margin: 0;
   font-size: 13px;
-  color: var(--muted);
+  color: var(--text);
 }
 .ht-sources b {
   color: var(--text);
