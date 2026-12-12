@@ -101,6 +101,16 @@
     "lastModified": "2026-12-12"
   },
   {
+    "path": "/xingcheng/",
+    "contentKey": "xingcheng",
+    "title": "徒步能不能一天走完？先算清这三笔账",
+    "description": "出发前判断徒步路线能不能一天走完：把距离、累计爬升、步速、负重、休息和缓冲纳入总用时，再对照日落与天黑余量，推算最晚出发和折返时刻。用路线估时工具核对计划，并了解估算假设与天气、路况、疲劳等局限，为当日往返安排留出余地。",
+    "index": true,
+    "canonical": "/xingcheng/",
+    "navLabel": "单日徒步安排",
+    "lastModified": "2026-12-12"
+  },
+  {
     "path": "/about/",
     "contentKey": "about",
     "title": "关于徒步时间计算器｜为徒步当天做时间安排",
@@ -257,6 +267,10 @@
       {
         "label": "方法对比",
         "href": "/duibi/"
+      },
+      {
+        "label": "单日徒步安排",
+        "href": "/xingcheng/"
       }
     ]
   }
@@ -1091,6 +1105,10 @@
       {
         "label": "方法对比",
         "href": "/duibi/"
+      },
+      {
+        "label": "单日徒步安排",
+        "href": "/xingcheng/"
       }
     ]
   },
