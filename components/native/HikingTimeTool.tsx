@@ -16,7 +16,7 @@ import {
   fmtNumber,
   type RawInputs,
 } from "../../lib/hiking";
-import { track, trackTaskError } from "../../lib/track";
+import { track } from "../../lib/track";
 import { fill, type UiStrings } from "../../lib/ui-strings";
 
 type ComputeResult = ReturnType<typeof computeHike>;
@@ -120,7 +120,6 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
     const ok = await copyText(result.summary);
     flash(setCopyState, ok ? "copied" : "failed");
     track("export", { kind: "summary", ok }, tags);
-    if (!ok) trackTaskError("copy_summary_failed", tags);
   }
   async function copyShare() {
     const query = encodeShare(raw);
@@ -128,7 +127,6 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
     const ok = await copyText(url);
     flash(setShareState, ok ? "copied" : "failed");
     track("export", { kind: "share-link", ok }, tags);
-    if (!ok) trackTaskError("copy_share_failed", tags);
   }
   function applyPreset(id: string) {
     const patch = t.presets[id] ?? {};
@@ -158,8 +156,7 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
   const err = (field: string) => (error !== null && error.error.field === field ? error.error.message : null);
 
   return (
-    <>
-      <section className="ht-root" data-capability="hiking-time" data-operation="formula" data-tool="hiking-time" data-state={state} aria-label={t.regionLabel}>
+    <section className="ht-root" data-tool="hiking-time" data-state={state} aria-label={t.regionLabel}>
       <p className="ht-badge" role="note">{t.badge}</p>
       <div className="bench">
         <div className="bench-params">
@@ -176,22 +173,13 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
           <div className="ht-grid3">
             <div className="ht-field">
               <label htmlFor="pack-kg">{t.fields.pack.label}</label>
-              <input
-                id="pack-kg"
-                data-tool-input="pack-kg"
-                type="number"
-                inputMode="decimal"
-                min={0}
-                step={1}
-                autoComplete="off"
-                value={raw.packKg}
-                placeholder={t.fields.pack.placeholder}
-                onChange={(e) => change("packKg")(e.target.value)}
-                aria-describedby="pack-kg-hint"
-              />
-              <p className="ht-hint" id="pack-kg-hint">
-                {t.fields.pack.hint}
-              </p>
+              <select id="pack-kg" data-tool-input="pack-kg" value={raw.packKg} onChange={(e) => change("packKg")(e.target.value)}>
+                {t.packOptions.map((o) => (
+                  <option key={o.value} value={o.value}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
             </div>
             <div className="ht-field">
               <label htmlFor="rest-min-hour">{t.fields.rest.label}</label>
@@ -206,30 +194,54 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
             </div>
             <Field id="buffer-min" field={raw.bufferMin} label={t.fields.buffer.label} hint={t.fields.buffer.hint} placeholder={t.fields.buffer.placeholder} onValue={change("bufferMin")} error={err("buffer-min")} />
           </div>
-          {/* 体能与下坡是访客常调的个人参数：常驻可见（折叠里的控件真实访客与自动
-              化访客都点不到）；只有日落估算这种可选增强收进折叠。 */}
-          <div className="ht-grid2 ht-personal">
-            <div className="ht-field">
-              <label htmlFor="fitness">{t.fields.fitness.label}</label>
-              <select id="fitness" data-tool-input="fitness" value={raw.fitness} onChange={(e) => change("fitness")(e.target.value)}>
-                {t.fitnessOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
+          <details className="ht-fold" open={foldOpen} onToggle={(e) => setFoldOpen((e.target as HTMLDetailsElement).open)}>
+            <summary>{t.foldSummary}</summary>
+            <div className="ht-fold-body">
+              <div className="ht-grid2">
+                <div className="ht-field">
+                  <label htmlFor="fitness">{t.fields.fitness.label}</label>
+                  <select id="fitness" data-tool-input="fitness" value={raw.fitness} onChange={(e) => change("fitness")(e.target.value)}>
+                    {t.fitnessOptions.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div className="ht-field">
+                  <label htmlFor="descent-grade">{t.fields.grade.label}</label>
+                  <select id="descent-grade" data-tool-input="descent-grade" value={raw.descentGrade} onChange={(e) => change("descentGrade")(e.target.value)}>
+                    {t.gradeOptions.map((o) => (
+                      <option key={o.value} value={o.value}>
+                        {o.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <fieldset className="ht-astro">
+                <legend>{t.astronomy.legend}</legend>
+                <div className="ht-astro-grid">
+                  <label className="ht-astro-cell">
+                    <span>{t.astronomy.dateLabel}</span>
+                    <input type="date" value={astro.date} onChange={(e) => setAstro({ ...astro, date: e.target.value })} placeholder={t.astronomy.datePlaceholder} />
+                  </label>
+                  <label className="ht-astro-cell">
+                    <span>{t.astronomy.latLabel}</span>
+                    <input inputMode="decimal" value={astro.lat} onChange={(e) => setAstro({ ...astro, lat: e.target.value })} placeholder="30.25" />
+                  </label>
+                  <label className="ht-astro-cell">
+                    <span>{t.astronomy.lonLabel}</span>
+                    <input inputMode="decimal" value={astro.lon} onChange={(e) => setAstro({ ...astro, lon: e.target.value })} placeholder="120.16" />
+                  </label>
+                </div>
+                <button type="button" className="ghost ht-astro-btn" onClick={runAstronomy}>
+                  {t.astronomy.button}
+                </button>
+                {astroMsg ? <p className="ht-hint ht-astro-msg" role="status">{astroMsg}</p> : null}
+              </fieldset>
             </div>
-            <div className="ht-field">
-              <label htmlFor="descent-grade">{t.fields.grade.label}</label>
-              <select id="descent-grade" data-tool-input="descent-grade" value={raw.descentGrade} onChange={(e) => change("descentGrade")(e.target.value)}>
-                {t.gradeOptions.map((o) => (
-                  <option key={o.value} value={o.value}>
-                    {o.label}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
+          </details>
         </div>
         <div className="eq" aria-hidden="true">
           =
@@ -310,46 +322,19 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
             </button>
           </div>
         </div>
-        {/* 日落估算是可选增强：桌面在参数列之下（网格第二行第一列），
-            手机在结果井之下——不占首屏，结果先见。 */}
-        <details className="ht-fold" open={foldOpen} onToggle={(e) => setFoldOpen((e.target as HTMLDetailsElement).open)}>
-          <summary>{t.foldSummary}</summary>
-          <div className="ht-fold-body">
-            <fieldset className="ht-astro">
-              <legend>{t.astronomy.legend}</legend>
-              <div className="ht-astro-grid">
-                <label className="ht-astro-cell">
-                  <span>{t.astronomy.dateLabel}</span>
-                  <input type="date" value={astro.date} onChange={(e) => setAstro({ ...astro, date: e.target.value })} placeholder={t.astronomy.datePlaceholder} />
-                </label>
-                <label className="ht-astro-cell">
-                  <span>{t.astronomy.latLabel}</span>
-                  <input inputMode="decimal" value={astro.lat} onChange={(e) => setAstro({ ...astro, lat: e.target.value })} placeholder="30.25" />
-                </label>
-                <label className="ht-astro-cell">
-                  <span>{t.astronomy.lonLabel}</span>
-                  <input inputMode="decimal" value={astro.lon} onChange={(e) => setAstro({ ...astro, lon: e.target.value })} placeholder="120.16" />
-                </label>
-              </div>
-              <button type="button" className="ghost ht-astro-btn" onClick={runAstronomy}>
-                {t.astronomy.button}
-              </button>
-              {astroMsg ? <p className="ht-hint ht-astro-msg" role="status">{astroMsg}</p> : null}
-            </fieldset>
-          </div>
-        </details>
-        <div className="ht-chips-row">
+      </div>
+      <div className="ht-chips-row">
         <span className="ht-chips-label" aria-hidden="true">
           {t.chipsTitle}
         </span>
         {t.chips.map((chip) => (
-          <button key={chip.preset} type="button" className="chip" data-shipsite-example={chip.preset} onClick={() => applyPreset(chip.preset)}>
+          <button key={chip.preset} type="button" className="chip" onClick={() => applyPreset(chip.preset)}>
             {chip.label}
           </button>
         ))}
         {moreExamples
           ? t.chipsMore.map((chip) => (
-              <button key={chip.preset} type="button" className="chip" data-shipsite-example={chip.preset} onClick={() => applyPreset(chip.preset)}>
+              <button key={chip.preset} type="button" className="chip" onClick={() => applyPreset(chip.preset)}>
                 {chip.label}
               </button>
             ))
@@ -361,13 +346,8 @@ export function HikingTimeTool({ strings, tags }: { strings: UiStrings; tags: st
           {t.resetDefaults}
         </button>
       </div>
-        <p className="ht-example-credit" data-shipsite-example-credit>
-          {t.chipsCredit}
-        </p>
-      </div>
-      </section>
       {result ? <MethodsPanel result={result} strings={strings} team={team} onTeam={setTeam} /> : null}
-    </>
+    </section>
   );
 }
 

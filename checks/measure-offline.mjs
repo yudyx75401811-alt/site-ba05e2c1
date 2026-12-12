@@ -14,8 +14,7 @@ await page.fill("#distance-km", "14");
 
 const total = (await page.locator(".total").innerText()).trim();
 const moments = await page.locator(".ht-moments").innerText();
-// 四种口径对照表渲染在工具 region 之后的页面区块里：读整页
-const methods = await page.evaluate(() => document.body.innerText);
+const methods = await page.locator('[data-tool="hiking-time"]').innerText();
 const totalOk = total.includes("5 小时 33 分"); // 14 km：268 移动 + 45 休息 + 20 缓冲 = 333
 const arrivalOk = moments.includes("13:33");    // 08:00 + 333 分
 const methodsOk = ["奈史密斯", "朗缪尔", "托布勒", "DIN"].every((s) => methods.includes(s));

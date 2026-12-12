@@ -15,10 +15,6 @@
 .page-head-copy {
   align-self: center;
 }
-/* 内页标题带的两个动作：字不拆到两行（手机 390 宽尤其明显） */
-.page-head .hero-cta {
-  white-space: nowrap;
-}
 .page-head-copy h1 {
   margin: 0;
   font-size: clamp(28px, 3vw, 40px);
@@ -83,7 +79,6 @@
 .contact-cta {
   margin: 2px 0 8px;
   display: inline-flex;
-  border-radius: var(--radius-sm);
 }
 .contact-info-col {
   grid-area: info;
@@ -238,65 +233,8 @@ main :is(p, li, figcaption) a {
 /* 可点区域：页眉/页脚链接加高到舒适点击尺寸（≥44px） */
 .site-nav a {
   padding-block: 13px;
-  /* 一项一行的完整词：任何宽度下都不在标签内部折行 */
-  white-space: nowrap;
 }
 .site-footer :is(a, button) {
   padding-block: 11px;
   display: inline-block;
-}
-
-/* ---------- 口径对比页（/duibi/） ---------- */
-/* 段末的“相关页面”一行：与正文同一色阶，只有链接用强调色 */
-/* 段末回到工具的按钮：按字数取宽，不做整栏金条 */
-.duibi-cta {
-  display: inline-block;
-  width: auto;
-  margin-top: 22px;
-}
-.section-link {
-  margin: 14px 0 0;
-  color: var(--muted);
-  font-size: 14.5px;
-  line-height: 1.7;
-}
-/* 标题行的导语：与 .hero-lead 同一档字号，只服务页头副本 */
-.page-head-lead {
-  margin: 14px 0 0;
-  max-width: 56ch;
-  color: var(--muted);
-  font-size: 16.5px;
-  line-height: 1.75;
-}
-/* 逐条对照行：左列口径名，右列说明；与站内表格同一套分隔线 */
-.cmp-rows {
-  margin-top: 22px;
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--edge);
-}
-.cmp-row {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 2fr);
-  gap: clamp(10px, 2.4vw, 40px);
-  padding-block: 16px;
-  border-bottom: 1px solid var(--edge);
-}
-.cmp-row h3 {
-  margin: 0;
-  font-size: 16.5px;
-}
-.cmp-row p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 15.5px;
-  line-height: 1.75;
-  max-width: var(--measure);
-}
-@media (max-width: 760px) {
-  .cmp-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding-block: 14px;
-  }
 }

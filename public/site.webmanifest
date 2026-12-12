@@ -1,11 +1,11 @@
 {
   "name": "徒步时间计算器",
   "short_name": "徒步时间计算器",
-  "description": "免费在线徒步时间计算器：输入距离、累计爬升下降、步速、负重与休息，算出含休息的总用时、预计抵达与最晚出发时刻，一键复制可发群的行程摘要。浏览器本地计算，无需注册。",
+  "description": "估算徒步总用时、日落与天黑前余量，并倒推出发和折返时刻。",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0f2a23",
-  "theme_color": "#0f2a23",
+  "background_color": "#f4f1e8",
+  "theme_color": "#f4f1e8",
   "icons": [
     {
       "src": "/favicon.svg",

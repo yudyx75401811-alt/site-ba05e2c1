@@ -1,0 +1,29 @@
+{
+  "title": "徒步时间计算器｜Cookie 说明",
+  "description": "了解徒步时间计算器是否使用 Cookie，以及相关数据如何处理。",
+  "h1": "Cookie 说明",
+  "heroText": "徒步时间计算器说明本站使用 Cookie 的情况。现有产品资料没有确认 Cookie 的使用方式或相关数据处理细节，因此本页不对其作出推断。",
+  "ctas": [
+    {
+      "label": "查看隐私说明",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookie",
+      "title": "使用情况",
+      "body": "目前没有经确认的资料说明本站是否设置 Cookie、设置目的或保存期限。请以隐私说明页所列的已确认处理方式为准。"
+    },
+    {
+      "id": "section",
+      "title": "数据与选择",
+      "body": "本页不推断 Cookie 的类别、第三方服务或访客可用的管理选项。若你关心个人信息处理，请阅读本站的隐私说明。"
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
