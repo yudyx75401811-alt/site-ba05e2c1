@@ -6,641 +6,365 @@
   "language": "zh",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "徒步时间计算器｜免费估时、抵达与日落余量",
-    "description": "免费估算徒步总用时、抵达时间与日落前余量，倒推出发和折返时刻；生成可转发的行程摘要。",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "徒步时间安排",
-    "role": "home",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "ef551822df8c535e741dedd160b7b6bcfe0450e8d2bcd5299339640848448ddb",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:0c28f5085d72f4ba834b974b1cfb2348c747d69452b9e0619b99204ffc3d75c6",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/fangfa/",
-    "contentKey": "fangfa",
-    "title": "徒步时间计算器：奈史密斯法则与估算方法",
-    "description": "奈史密斯法则按路线距离与累计爬升估算徒步行走时间。了解公式来历、适用前提与下降修正，学会推算预计抵达时间、最晚出发时间并避开天黑风险。",
-    "index": true,
-    "canonical": "/fangfa/",
-    "navLabel": "估算方法",
-    "role": "guide",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/fangfa/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "44990459907a801e03f8e286661c55fca7bd5c8704ab6c37d14f47f90b5821ed",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:5055ab06596ff1956419b3253693e30e6656624018ed44ac2a24eb95e4dae59b",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/duibi/",
-    "contentKey": "duibi",
-    "title": "徒步时间计算器 哪个好：估时方法对比",
-    "description": "比较奈史密斯法则、路线计算与徒步时间计算器，了解累计爬升、休息和天黑余量如何影响当天安排。",
-    "index": true,
-    "canonical": "/duibi/",
-    "navLabel": "方法对比",
-    "role": "compare",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/duibi/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "04adb589057414d9dd59accac46a75733b7b57eece9068be7b9812aaaac90ee6",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:f6cd8dd4ba74a2037e3c74d57bd7252eae9d446e0bbfc75b7bec2ad1e3a1f563",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/about/",
-    "contentKey": "about",
-    "title": "关于徒步时间计算器｜为徒步当天做时间安排",
-    "description": "了解徒步时间计算器适合谁、如何估算徒步用时，以及结果适用的边界。",
-    "index": false,
-    "canonical": "/about/",
-    "navLabel": "关于本站",
-    "role": "about",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/about/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dce20a9dc1e0992fe632ab2b99ca437553522d6ca756697bf6619ee8c4a4fecb",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:8dab6a278ba419e60c5393fbd82e77326b354b294a6c9b3dc52875b8ca428d4c",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "联系徒步时间计算器｜反馈估算或隐私问题",
-    "description": "通过联系表单反馈估算偏差、建议功能，或提交隐私与删除请求；请附上便于核查的信息。",
-    "index": false,
-    "canonical": "/contact/",
-    "navLabel": "联系维护者",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "dc8ce8e2c9b896660e41043545450ef250bb2ab44c8cdad61945846e76b07c0f",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:3245a4cee3b775aec891bb6b10babea3431af55dfb6dc26032a1c955f4086f71",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "隐私说明｜徒步时间计算器如何处理信息",
-    "description": "了解使用徒步时间计算器时，输入信息如何处理、如何提出隐私或删除请求。",
-    "index": false,
-    "canonical": "/privacy/",
-    "navLabel": "隐私说明",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "bbc19e97d7077ca981be89c06a9d326fc6f9a8d823f853aa441cf8719e110bf2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:34039b2675be9e04edfd7093d5b37dbb5d4a85037a0b459e7b9882ec5ce63590",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "使用条款｜徒步时间计算器",
-    "description": "使用徒步时间计算器前，请了解估算结果的用途、用户责任及网站内容的适用边界。",
-    "index": false,
-    "canonical": "/terms/",
-    "navLabel": "使用条款",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "458a98f6a0695204096a5d52ea95fe43507bdafa367ecbc5ad376c97f36313c2",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5725247c28540551b0bcea5eb526bf93a19141160efa9924739626e9a6323dbd",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "徒步时间计算器｜Cookie 说明",
-    "description": "了解徒步时间计算器是否使用 Cookie，以及相关数据如何处理。",
-    "index": false,
-    "canonical": "/cookies/",
-    "navLabel": "徒步时间计算器｜Cookie 说明",
-    "routeArchetype": "legal",
-    "indexPolicy": "noindex",
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "c48bbdffb8ec8a4dec157c06b1fd055d255f75427e6e4314dfdadc3633c9f6a9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:43e509770019c4c2e46230ab91328c0c51e1fe1b7050bc6f183e76064e5145f3",
-    "verdict": "not_applicable",
-    "publicExposure": true,
-    "lastModified": "2026-12-12"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "徒步时间计算器｜免费估时、抵达与日落余量",
+      "description": "免费估算徒步总用时、抵达时间与日落前余量，倒推出发和折返时刻；生成可转发的行程摘要。",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "徒步时间安排",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "ef551822df8c535e741dedd160b7b6bcfe0450e8d2bcd5299339640848448ddb",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:0c28f5085d72f4ba834b974b1cfb2348c747d69452b9e0619b99204ffc3d75c6",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/fangfa/",
+      "contentKey": "fangfa",
+      "title": "徒步时间计算器：奈史密斯法则与估算方法",
+      "description": "奈史密斯法则按路线距离与累计爬升估算徒步行走时间。了解公式来历、适用前提与下降修正，学会推算预计抵达时间、最晚出发时间并避开天黑风险。",
+      "index": true,
+      "canonical": "/fangfa/",
+      "navLabel": "估算方法",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/fangfa/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "44990459907a801e03f8e286661c55fca7bd5c8704ab6c37d14f47f90b5821ed",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5055ab06596ff1956419b3253693e30e6656624018ed44ac2a24eb95e4dae59b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/duibi/",
+      "contentKey": "duibi",
+      "title": "徒步时间计算器 哪个好：估时方法对比",
+      "description": "比较奈史密斯法则、路线计算与徒步时间计算器，了解累计爬升、休息和天黑余量如何影响当天安排。",
+      "index": true,
+      "canonical": "/duibi/",
+      "navLabel": "方法对比",
+      "role": "compare",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/duibi/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "04adb589057414d9dd59accac46a75733b7b57eece9068be7b9812aaaac90ee6",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:f6cd8dd4ba74a2037e3c74d57bd7252eae9d446e0bbfc75b7bec2ad1e3a1f563",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/xingcheng/",
+      "contentKey": "xingcheng",
+      "title": "徒步能不能一天走完？计算总用时与最晚出发",
+      "description": "出发前判断单日徒步路线能否走完：把距离、累计爬升、步速、负重和休息计入总用时，对照日落与天黑留出缓冲，算清最晚出发和折返时刻。用示例校准体能差异，并了解何时该改计划或过夜；再把自己的路线填入徒步时间计算器，核对抵达时间与天黑余量。",
+      "index": true,
+      "canonical": "/xingcheng/",
+      "navLabel": "单日徒步安排",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/xingcheng/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "44990459907a801e03f8e286661c55fca7bd5c8704ab6c37d14f47f90b5821ed",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:5055ab06596ff1956419b3253693e30e6656624018ed44ac2a24eb95e4dae59b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "关于徒步时间计算器｜为徒步当天做时间安排",
+      "description": "了解徒步时间计算器适合谁、如何估算徒步用时，以及结果适用的边界。",
+      "index": false,
+      "canonical": "/about/",
+      "navLabel": "关于本站",
+      "role": "about",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dce20a9dc1e0992fe632ab2b99ca437553522d6ca756697bf6619ee8c4a4fecb",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8dab6a278ba419e60c5393fbd82e77326b354b294a6c9b3dc52875b8ca428d4c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "联系徒步时间计算器｜反馈估算或隐私问题",
+      "description": "通过联系表单反馈估算偏差、建议功能，或提交隐私与删除请求；请附上便于核查的信息。",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "联系维护者",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "dc8ce8e2c9b896660e41043545450ef250bb2ab44c8cdad61945846e76b07c0f",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:3245a4cee3b775aec891bb6b10babea3431af55dfb6dc26032a1c955f4086f71",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "隐私说明｜徒步时间计算器如何处理信息",
+      "description": "了解使用徒步时间计算器时，输入信息如何处理、如何提出隐私或删除请求。",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "隐私说明",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "bbc19e97d7077ca981be89c06a9d326fc6f9a8d823f853aa441cf8719e110bf2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:34039b2675be9e04edfd7093d5b37dbb5d4a85037a0b459e7b9882ec5ce63590",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "使用条款｜徒步时间计算器",
+      "description": "使用徒步时间计算器前，请了解估算结果的用途、用户责任及网站内容的适用边界。",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "使用条款",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "458a98f6a0695204096a5d52ea95fe43507bdafa367ecbc5ad376c97f36313c2",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5725247c28540551b0bcea5eb526bf93a19141160efa9924739626e9a6323dbd",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "徒步时间计算器｜Cookie 说明",
+      "description": "了解徒步时间计算器是否使用 Cookie，以及相关数据如何处理。",
+      "index": false,
+      "canonical": "/cookies/",
+      "navLabel": "徒步时间计算器｜Cookie 说明",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "c48bbdffb8ec8a4dec157c06b1fd055d255f75427e6e4314dfdadc3633c9f6a9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:43e509770019c4c2e46230ab91328c0c51e1fe1b7050bc6f183e76064e5145f3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-12"
+    }
+  ],
   "nav": [
-  {
-    "label": "时间安排",
-    "href": "/"
-  }
-],
+    {
+      "label": "时间安排",
+      "href": "/"
+    }
+  ],
   "navGroups": [
-  {
-    "label": "指南",
-    "items": [
-      {
-        "label": "估算方法",
-        "href": "/fangfa/"
-      },
-      {
-        "label": "方法对比",
-        "href": "/duibi/"
-      }
-    ]
-  }
-],
+    {
+      "label": "指南",
+      "items": [
+        {
+          "label": "估算方法",
+          "href": "/fangfa/"
+        },
+        {
+          "label": "方法对比",
+          "href": "/duibi/"
+        },
+        {
+          "label": "单日徒步安排",
+          "href": "/xingcheng/"
+        }
+      ]
+    }
+  ],
   "navMore": [],
   "design": {
-  "background": "#f4f1e8",
-  "surface": "#ffffff",
-  "text": "#182b34",
-  "accent": "#e2b653",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "首页以日期窗口计算台为中心，指南与比较页按阅读任务独立成章；信任与法律页保持短文档",
-  "navigationModel": "页眉左侧方标与品牌，入口紧凑成组；方法与比较在主导航，关于和联系留页脚",
-  "heroComposition": "一行工具标题，紧接单一输入/结果工具面；不放题图、导语或徽标在工具之前",
-  "radiusFamily": "工具卡 14px、字段 8px、结果井 12px，嵌套圆角按内缩减小",
-  "buttonGeometry": "主按钮为平面山金底深色字，次按钮描边；不就绪状态保持形状与色相并降低对比，焦点有清楚外环",
-  "surfaceTreatment": "页面浅灰米色、工具白面、结果深蓝面三级明度，不用阴影、渐变或静止装饰",
-  "backgroundTexture": "不加底纹；自绘时间刻度仅作为真实结果的图表",
-  "dataDisplay": "时间数值使用醒目大字；构成按移动、休息、缓冲顺序列示，日照余量和倒推时刻与其相邻，来源输入标为用户提供",
-  "iconLanguage": "不用图标套件；仅以刻度短线和实心圆点绘制时间图，不用装饰性山形",
-  "sectionSequence": [],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "输入有效后结果数字短暂淡入",
-    "时间构成条按真实分钟比例扩展",
-    "复制后状态文字短暂出现"
-  ],
-  "typeScale": 1.32,
-  "headingWeight": 600,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1200,
-  "colors": {
     "background": "#f4f1e8",
     "surface": "#ffffff",
     "text": "#182b34",
     "accent": "#e2b653",
-    "secondary": "#526873",
-    "gradient": {
-      "angle": 195,
-      "from": "#f2ead6",
-      "to": "#efdfbb"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "首页以日期窗口计算台为中心，指南与比较页按阅读任务独立成章；信任与法律页保持短文档",
+    "navigationModel": "页眉左侧方标与品牌，入口紧凑成组；方法与比较在主导航，关于和联系留页脚",
+    "heroComposition": "一行工具标题，紧接单一输入/结果工具面；不放题图、导语或徽标在工具之前",
+    "radiusFamily": "工具卡 14px、字段 8px、结果井 12px，嵌套圆角按内缩减小",
+    "buttonGeometry": "主按钮为平面山金底深色字，次按钮描边；不就绪状态保持形状与色相并降低对比，焦点有清楚外环",
+    "surfaceTreatment": "页面浅灰米色、工具白面、结果深蓝面三级明度，不用阴影、渐变或静止装饰",
+    "backgroundTexture": "不加底纹；自绘时间刻度仅作为真实结果的图表",
+    "dataDisplay": "时间数值使用醒目大字；构成按移动、休息、缓冲顺序列示，日照余量和倒推时刻与其相邻，来源输入标为用户提供",
+    "iconLanguage": "不用图标套件；仅以刻度短线和实心圆点绘制时间图，不用装饰性山形",
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "输入有效后结果数字短暂淡入",
+      "时间构成条按真实分钟比例扩展",
+      "复制后状态文字短暂出现"
+    ],
+    "typeScale": 1.32,
+    "headingWeight": 600,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#f4f1e8",
+      "surface": "#ffffff",
+      "text": "#182b34",
+      "accent": "#e2b653",
+      "secondary": "#526873",
+      "gradient": {
+        "angle": 195,
+        "from": "#f2ead6",
+        "to": "#efdfbb"
+      },
+      "font": "'Noto Sans SC',sans-serif",
+      "headingFont": "'Noto Serif SC',serif"
     },
-    "font": "'Noto Sans SC',sans-serif",
-    "headingFont": "'Noto Serif SC',serif"
-  },
-  "variantDefaults": {
-    "hero": "工具标题紧凑，工具为首屏内容主体；正文页标题后直接进入该页任务"
-  },
-  "aestheticDirection": "日照余量算台",
-  "customDialect": {
-    "space": {
-      "related": 0.9,
-      "group": 1.15,
-      "section": 1.2
+    "variantDefaults": {
+      "hero": "工具标题紧凑，工具为首屏内容主体；正文页标题后直接进入该页任务"
     },
-    "displayFloorBoost": 1.12,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.8,
-      "distance": 0.6,
-      "ease": "cubic-bezier(0.2,0,0,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "把天色算进计划",
-    "lede": "输入路线与当地日照时刻，查看含休息的抵达、余量和折返安排。"
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "日照余量算台",
+    "customDialect": {
+      "space": {
+        "related": 0.9,
+        "group": 1.15,
+        "section": 1.2
       },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "hero",
-                "emphasis": "lead"
-              },
-              {
-                "type": "tool",
-                "capability": "route-time"
-              },
-              {
-                "type": "actions",
-                "source": "closing"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "how-it-works",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "prose",
-            "source": "example",
-            "span": 7
-          },
-          {
-            "type": "statusStrip",
-            "source": "assumptions",
-            "span": 5
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "table",
-            "source": "choose",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "faq",
-            "source": "faq-context",
-            "span": 12
-          }
-        ]
-      },
-      {
-        "type": "footer"
+      "displayFloorBoost": 1.12,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.8,
+        "distance": 0.6,
+        "ease": "cubic-bezier(0.2,0,0,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/fangfa/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "hero",
-              "emphasis": "lead"
-            },
-            {
-              "type": "prose",
-              "source": "origin"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "source": "formula",
-              "span": 7
-            },
-            {
-              "type": "table",
-              "source": "formula",
-              "span": 5
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "prose",
-              "source": "premises"
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "steps",
-              "source": "parameters"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "把天色算进计划",
+      "lede": "输入路线与当地日照时刻，查看含休息的抵达、余量和折返安排。"
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/duibi/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "rivals-first"
-        },
-        {
-          "type": "table",
-          "source": "output-table"
-        },
-        {
-          "type": "prose",
-          "source": "when-to-use"
-        },
-        {
-          "type": "actions",
-          "source": "closing"
-        },
-        {
-          "type": "faq",
-          "source": "closing"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/about/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "purpose"
-        },
-        {
-          "type": "prose",
-          "source": "method"
-        },
-        {
-          "type": "prose",
-          "source": "boundaries"
-        },
-        {
-          "type": "prose",
-          "source": "operator"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "messages"
-        },
-        {
-          "type": "prose",
-          "source": "limits"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "inputs"
-        },
-        {
-          "type": "prose",
-          "source": "requests"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "use"
-        },
-        {
-          "type": "prose",
-          "source": "responsibility"
-        },
-        {
-          "type": "prose",
-          "source": "site"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "hero"
-        },
-        {
-          "type": "prose",
-          "source": "cookie"
-        },
-        {
-          "type": "prose"
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -720,410 +444,731 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/fangfa/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "emphasis": "lead"
+              },
+              {
+                "type": "prose",
+                "source": "origin"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "formula",
+                "span": 7
+              },
+              {
+                "type": "table",
+                "source": "formula",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "premises"
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "steps",
+                "source": "parameters"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/duibi/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "rivals-first"
+          },
+          {
+            "type": "table",
+            "source": "output-table"
+          },
+          {
+            "type": "prose",
+            "source": "when-to-use"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "faq",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/about/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "purpose"
+          },
+          {
+            "type": "prose",
+            "source": "method"
+          },
+          {
+            "type": "prose",
+            "source": "boundaries"
+          },
+          {
+            "type": "prose",
+            "source": "operator"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "messages"
+          },
+          {
+            "type": "prose",
+            "source": "limits"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "inputs"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "responsibility"
+          },
+          {
+            "type": "prose",
+            "source": "site"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "cookie"
+          },
+          {
+            "type": "prose"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "tool",
+                    "capability": "route-time"
+                  },
+                  {
+                    "type": "actions",
+                    "source": "closing"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "how-it-works",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "prose",
+                "source": "example",
+                "span": 7
+              },
+              {
+                "type": "statusStrip",
+                "source": "assumptions",
+                "span": 5
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "table",
+                "source": "choose",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "faq",
+                "source": "faq-context",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "route-time",
-    "title": "徒步行程估时",
-    "jtbd": "根据水平路线距离、累计爬升与下降、速度比例、背包重量、休息分钟数、缓冲分钟、日期、出发时间、日落和天黑输入，按奈史密斯基准（距离×12＋爬升÷10分钟）、将速度比例作为移动时间乘数、背包重量每公斤增加移动时间1%（暂定），休息按移动小时数折算，加入缓冲，计算抵达、日落余量、最晚出发与去返分配的折返时刻，并生成可复制摘要。",
-    "inputs": [
-      {
-        "id": "distance-km",
-        "kind": "number",
-        "label": "路线距离（公里）",
-        "placeholder": "12",
-        "required": true
+    {
+      "id": "route-time",
+      "title": "徒步行程估时",
+      "jtbd": "根据水平路线距离、累计爬升与下降、速度比例、背包重量、休息分钟数、缓冲分钟、日期、出发时间、日落和天黑输入，按奈史密斯基准（距离×12＋爬升÷10分钟）、将速度比例作为移动时间乘数、背包重量每公斤增加移动时间1%（暂定），休息按移动小时数折算，加入缓冲，计算抵达、日落余量、最晚出发与去返分配的折返时刻，并生成可复制摘要。",
+      "inputs": [
+        {
+          "id": "distance-km",
+          "kind": "number",
+          "label": "路线距离（公里）",
+          "placeholder": "12",
+          "required": true
+        },
+        {
+          "id": "ascent-m",
+          "kind": "number",
+          "label": "累计爬升（米）",
+          "placeholder": "800",
+          "required": true
+        },
+        {
+          "id": "descent-m",
+          "kind": "number",
+          "label": "累计下降（米）",
+          "placeholder": "800",
+          "required": true
+        },
+        {
+          "id": "pace-percent",
+          "kind": "number",
+          "label": "步速比例（%）",
+          "placeholder": "100",
+          "required": true
+        },
+        {
+          "id": "pack-kg",
+          "kind": "number",
+          "label": "背包重量（公斤）",
+          "placeholder": "5",
+          "required": true
+        },
+        {
+          "id": "rest-min-per-hour",
+          "kind": "number",
+          "label": "每小时休息（分钟）",
+          "placeholder": "10",
+          "required": true
+        },
+        {
+          "id": "buffer-min",
+          "kind": "number",
+          "label": "缓冲（分钟）",
+          "placeholder": "30",
+          "required": true
+        },
+        {
+          "id": "date",
+          "kind": "text",
+          "label": "徒步日期",
+          "placeholder": "YYYY-MM-DD",
+          "required": true
+        },
+        {
+          "id": "start-time",
+          "kind": "text",
+          "label": "出发时间",
+          "placeholder": "07:00",
+          "required": true
+        },
+        {
+          "id": "sunset-time",
+          "kind": "text",
+          "label": "日落时间（当地）",
+          "placeholder": "18:30",
+          "required": true
+        },
+        {
+          "id": "dark-time",
+          "kind": "text",
+          "label": "天黑时间（当地）",
+          "placeholder": "19:00",
+          "required": true
+        },
+        {
+          "id": "turnaround-ratio",
+          "kind": "number",
+          "label": "去程占全程比例（%）",
+          "placeholder": "50",
+          "required": true
+        }
+      ],
+      "output": {
+        "label": "当天行程结果",
+        "description": "总用时、移动/休息/缓冲拆分、预计抵达、日落及天黑余量、最晚出发与折返时刻，以及可复制摘要和假设声明。"
       },
-      {
-        "id": "ascent-m",
-        "kind": "number",
-        "label": "累计爬升（米）",
-        "placeholder": "800",
-        "required": true
-      },
-      {
-        "id": "descent-m",
-        "kind": "number",
-        "label": "累计下降（米）",
-        "placeholder": "800",
-        "required": true
-      },
-      {
-        "id": "pace-percent",
-        "kind": "number",
-        "label": "步速比例（%）",
-        "placeholder": "100",
-        "required": true
-      },
-      {
-        "id": "pack-kg",
-        "kind": "number",
-        "label": "背包重量（公斤）",
-        "placeholder": "5",
-        "required": true
-      },
-      {
-        "id": "rest-min-per-hour",
-        "kind": "number",
-        "label": "每小时休息（分钟）",
-        "placeholder": "10",
-        "required": true
-      },
-      {
-        "id": "buffer-min",
-        "kind": "number",
-        "label": "缓冲（分钟）",
-        "placeholder": "30",
-        "required": true
-      },
-      {
-        "id": "date",
-        "kind": "text",
-        "label": "徒步日期",
-        "placeholder": "YYYY-MM-DD",
-        "required": true
-      },
-      {
-        "id": "start-time",
-        "kind": "text",
-        "label": "出发时间",
-        "placeholder": "07:00",
-        "required": true
-      },
-      {
-        "id": "sunset-time",
-        "kind": "text",
-        "label": "日落时间（当地）",
-        "placeholder": "18:30",
-        "required": true
-      },
-      {
-        "id": "dark-time",
-        "kind": "text",
-        "label": "天黑时间（当地）",
-        "placeholder": "19:00",
-        "required": true
-      },
-      {
-        "id": "turnaround-ratio",
-        "kind": "number",
-        "label": "去程占全程比例（%）",
-        "placeholder": "50",
-        "required": true
-      }
+      "acceptance": [
+        {
+          "id": "day-hike",
+          "given": {
+            "distance-km": "12",
+            "ascent-m": "800",
+            "descent-m": "800",
+            "pace-percent": "100",
+            "pack-kg": "0",
+            "rest-min-per-hour": "10",
+            "buffer-min": "30",
+            "date": "2026-06-01",
+            "start-time": "07:00",
+            "sunset-time": "18:30",
+            "dark-time": "19:00",
+            "turnaround-ratio": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "总用时"
+            },
+            {
+              "kind": "contains",
+              "value": "预计抵达"
+            },
+            {
+              "kind": "contains",
+              "value": "日落"
+            },
+            {
+              "kind": "contains",
+              "value": "不保证实际抵达"
+            }
+          ]
+        },
+        {
+          "id": "zero-distance",
+          "given": {
+            "distance-km": "0",
+            "ascent-m": "800",
+            "descent-m": "800",
+            "pace-percent": "100",
+            "pack-kg": "0",
+            "rest-min-per-hour": "10",
+            "buffer-min": "30",
+            "date": "2026-06-01",
+            "start-time": "07:00",
+            "sunset-time": "18:30",
+            "dark-time": "19:00",
+            "turnaround-ratio": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "距离必须大于 0"
+            }
+          ],
+          "expectedState": "error"
+        },
+        {
+          "id": "arrival-window",
+          "given": {
+            "distance-km": "5",
+            "ascent-m": "0",
+            "descent-m": "0",
+            "pace-percent": "100",
+            "pack-kg": "0",
+            "rest-min-per-hour": "0",
+            "buffer-min": "0",
+            "date": "2026-06-01",
+            "start-time": "08:00",
+            "sunset-time": "18:00",
+            "dark-time": "18:30",
+            "turnaround-ratio": "50"
+          },
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "预计抵达 09:00"
+            },
+            {
+              "kind": "contains",
+              "value": "最晚出发"
+            }
+          ]
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "路线输入仅在当前浏览器参与估算，不上传至服务器；统计事件不含输入、日期或结果内容。日落与天黑由访客依据当地可靠信息手动提供，工具不定位、不作天文计算。"
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "formula"
     ],
-    "output": {
-      "label": "当天行程结果",
-      "description": "总用时、移动/休息/缓冲拆分、预计抵达、日落及天黑余量、最晚出发与折返时刻，以及可复制摘要和假设声明。"
-    },
-    "acceptance": [
-      {
-        "id": "day-hike",
-        "given": {
-          "distance-km": "12",
-          "ascent-m": "800",
-          "descent-m": "800",
-          "pace-percent": "100",
-          "pack-kg": "0",
-          "rest-min-per-hour": "10",
-          "buffer-min": "30",
-          "date": "2026-06-01",
-          "start-time": "07:00",
-          "sunset-time": "18:30",
-          "dark-time": "19:00",
-          "turnaround-ratio": "50"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "总用时"
-          },
-          {
-            "kind": "contains",
-            "value": "预计抵达"
-          },
-          {
-            "kind": "contains",
-            "value": "日落"
-          },
-          {
-            "kind": "contains",
-            "value": "不保证实际抵达"
-          }
-        ]
-      },
-      {
-        "id": "zero-distance",
-        "given": {
-          "distance-km": "0",
-          "ascent-m": "800",
-          "descent-m": "800",
-          "pace-percent": "100",
-          "pack-kg": "0",
-          "rest-min-per-hour": "10",
-          "buffer-min": "30",
-          "date": "2026-06-01",
-          "start-time": "07:00",
-          "sunset-time": "18:30",
-          "dark-time": "19:00",
-          "turnaround-ratio": "50"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "距离必须大于 0"
-          }
-        ],
-        "expectedState": "error"
-      },
-      {
-        "id": "arrival-window",
-        "given": {
-          "distance-km": "5",
-          "ascent-m": "0",
-          "descent-m": "0",
-          "pace-percent": "100",
-          "pack-kg": "0",
-          "rest-min-per-hour": "0",
-          "buffer-min": "0",
-          "date": "2026-06-01",
-          "start-time": "08:00",
-          "sunset-time": "18:00",
-          "dark-time": "18:30",
-          "turnaround-ratio": "50"
-        },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "预计抵达 09:00"
-          },
-          {
-            "kind": "contains",
-            "value": "最晚出发"
-          }
-        ]
-      }
-    ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "路线输入仅在当前浏览器参与估算，不上传至服务器；统计事件不含输入、日期或结果内容。日落与天黑由访客依据当地可靠信息手动提供，工具不定位、不作天文计算。"
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["formula"],"requiresAuth":false,"requiresBilling":false},
+    "requiresAuth": false,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
   "freeFirstLaunch": null,
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "cc67a066b887ce5807a7e66662177be906d2298854bdb511b3add8367dcd3c51",
   "assetPlan": [
-  {
-    "path": "/images/rocky-trail.jpg",
-    "subject": "",
-    "purpose": "",
-    "alt": "section media",
-    "source": "https://images.pexels.com/photos/12303756/pexels-photo-12303756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-    "sourcePage": "https://www.pexels.com/photo/gray-rocky-mountain-in-close-up-shot-12303756/",
-    "license": "pexels-license",
-    "attribution": "Yaroslav Chaadaev via Pexels",
-    "kind": "decorative",
-    "role": "section-media",
-    "route": "/",
-    "sectionId": "how-it-works",
-    "recordKey": null,
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null,
-    "treatment": "作为说明路面影响步速段落旁的宽幅实景，保留石面自然层次，裁去无关天空，配一句只描述岩面可见细节的图注。"
-  },
-  {
-    "path": "/images/entities/naismith-ex-5km-0m.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naismith-ex-5km-0m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/naismith-ex-10km-600m.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naismith-ex-10km-600m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/naismith-ex-15km-1200m.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naismith-ex-15km-1200m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/naismith-ex-8km-800m.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naismith-ex-8km-800m",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/coordlab-hike-time-2026-11-28.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "coordlab-hike-time-2026-11-28",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/own-tool-prd-compare.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "own-tool-prd-compare",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/naismith-general.svg",
-    "subject": "",
-    "purpose": "",
-    "alt": "entity icon",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "naismith-general",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/rocky-trail.jpg",
+      "subject": "",
+      "purpose": "",
+      "alt": "section media",
+      "source": "https://images.pexels.com/photos/12303756/pexels-photo-12303756.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/gray-rocky-mountain-in-close-up-shot-12303756/",
+      "license": "pexels-license",
+      "attribution": "Yaroslav Chaadaev via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "how-it-works",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "作为说明路面影响步速段落旁的宽幅实景，保留石面自然层次，裁去无关天空，配一句只描述岩面可见细节的图注。"
+    },
+    {
+      "path": "/images/entities/naismith-ex-5km-0m.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naismith-ex-5km-0m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/naismith-ex-10km-600m.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naismith-ex-10km-600m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/naismith-ex-15km-1200m.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naismith-ex-15km-1200m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/naismith-ex-8km-800m.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naismith-ex-8km-800m",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/coordlab-hike-time-2026-11-28.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "coordlab-hike-time-2026-11-28",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/own-tool-prd-compare.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "own-tool-prd-compare",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/naismith-general.svg",
+      "subject": "",
+      "purpose": "",
+      "alt": "entity icon",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "naismith-general",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#f4f1e8;--surface:#ffffff;--text:#182b34;--accent:#e2b653;--secondary:#526873;--line:#c6d0d2;--radius:14px;--on-accent:#172b35;--heading-font:'Noto Serif SC',serif;--font:'Noto Sans SC',sans-serif;color-scheme:light}\nhtml{background:var(--background);color:var(--text);font-family:var(--font)}body{background:var(--background);color:var(--text);font-family:var(--font);line-height:1.75}button,input,select,textarea{font:inherit}button{transition:background-color 150ms ease,color 150ms ease,transform 150ms ease}button:hover{filter:brightness(.94)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #526873;outline-offset:2px}button:active{transform:translateY(1px)}.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;font-weight:700}.ss-secondary{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:8px}.ss-tool{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}.ss-field-control{background:#fff;color:var(--text);border:1px solid #526873;border-radius:8px}.ss-result{background:#172b35;color:#fff;border-radius:12px}.ss-result strong{color:#e2b653}.ss-time-track{height:8px;background:#526873;border-radius:0}.ss-time-track span{display:block;background:#e2b653;height:100%}.ss-tool-more{border-top:1px solid var(--line)}.ss-header,.ss-section,.ss-footer{color:var(--text)}.ss-header a,.ss-footer a{color:inherit}.ss-header a:hover,.ss-footer a:hover{color:#526873}.ss-header a:focus-visible,.ss-footer a:focus-visible{outline:3px solid #526873;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "route-time"
+    "executableCapabilityIds": [
+      "route-time"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&display=swap"],
   "ogImage": "/images/rocky-trail.jpg",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "工具",
-    "links": [
-      {
-        "label": "徒步时间安排",
-        "href": "/"
-      },
-      {
-        "label": "估算方法",
-        "href": "/fangfa/"
-      },
-      {
-        "label": "方法对比",
-        "href": "/duibi/"
-      }
-    ]
-  },
-  {
-    "title": "本站",
-    "links": [
-      {
-        "label": "关于本站",
-        "href": "/about/"
-      },
-      {
-        "label": "联系维护者",
-        "href": "/contact/"
-      }
-    ]
-  },
-  {
-    "title": "说明",
-    "links": [
-      {
-        "label": "隐私说明",
-        "href": "/privacy/"
-      },
-      {
-        "label": "使用条款",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie说明",
-        "href": "/cookies/"
-      }
-    ]
-  }
-],
+    {
+      "title": "工具",
+      "links": [
+        {
+          "label": "徒步时间安排",
+          "href": "/"
+        },
+        {
+          "label": "估算方法",
+          "href": "/fangfa/"
+        },
+        {
+          "label": "方法对比",
+          "href": "/duibi/"
+        }
+      ]
+    },
+    {
+      "title": "本站",
+      "links": [
+        {
+          "label": "关于本站",
+          "href": "/about/"
+        },
+        {
+          "label": "联系维护者",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "说明",
+      "links": [
+        {
+          "label": "隐私说明",
+          "href": "/privacy/"
+        },
+        {
+          "label": "使用条款",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie说明",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
   "footerNote": "本工具仅按输入估算行程时间，不保证实际抵达或安全；日落与天黑时刻请按当地资料核实。"
 }
