@@ -974,10 +974,11 @@ td.is-subtotal {
 
 /* 问答段 */
 .faq-wrap {
-  max-width: none;
+  max-width: 1136px;
+  margin-inline: auto;
 }
 .page-head-photo figcaption {
-  color: #376276;
+  color: #376276 !important;
 }
 .faq-list {
   margin-top: 8px;
