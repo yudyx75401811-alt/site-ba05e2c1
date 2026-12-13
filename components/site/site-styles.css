@@ -966,6 +966,46 @@ td.is-subtotal {
 .data td {
   color: var(--muted);
 }
+/* 指南页（/fangfa/、/duibi/）的内容表格：与其他内容表格同一套约定——
+   滚动容器加单元格内边距；窄屏下 CJK 逐字换行会把列压到单字宽（33px），
+   所以每列保住可读最小列宽，表格在容器内横向滚动。 */
+.guide-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.guide-table-wrap table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14.5px;
+}
+.guide-table-wrap caption {
+  text-align: left;
+  color: var(--muted);
+  font-size: 13px;
+  padding-bottom: 10px;
+}
+.guide-table-wrap th,
+.guide-table-wrap td {
+  padding: 10px 18px 10px 0;
+  text-align: left;
+  vertical-align: top;
+  min-inline-size: 7em;
+}
+.guide-table-wrap thead th {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  border-bottom: 1px solid var(--edge-strong);
+  white-space: nowrap;
+}
+.guide-table-wrap tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+.guide-table-wrap td {
+  color: var(--muted);
+}
 .table-note {
   margin: 10px 0 0;
   font-size: 13px;
