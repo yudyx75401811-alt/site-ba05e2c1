@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import type { SiteConfig } from "../../lib/site-config";
 import { footerRights, uiStringsFor } from "../../lib/ui-strings";
 import { inline } from "./prose";
+import { SiteEvents } from "../SiteEvents";
 
 function norm(path: string | null | undefined): string {
   const p = (path ?? "").replace(/\/+$/, "");
@@ -59,6 +60,7 @@ export function SiteFooter({ config, currentPath }: { config: SiteConfig; curren
   const brand = config.nav[0] ?? { label: config.brandName, href: "/" };
   return (
     <footer className="site-footer">
+      <SiteEvents />
       <div className="wrap footer-grid">
         {groups.map((group) => (
           <div className="footer-group" key={group.title}>

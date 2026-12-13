@@ -22,7 +22,7 @@ const SECTION_MEDIA: Record<
   string,
   { src: string; alt: string; caption: string; variant: "tall" | "strip" | "big" }
 > = {
-  "how-it-works": {
+  "how_it_works": {
     src: "/images/derived/plan-table-map.w480.webp",
     alt: "俯视木桌：摊开的地图、铅笔与笔记本，一人手指地图上的路线",
     caption: "出发前在桌前核对地图与路线——工具的几个输入正来自这一步",
@@ -34,7 +34,7 @@ const SECTION_MEDIA: Record<
     caption: "碎石陡坡就是下坡档位要修正的路况",
     variant: "strip",
   },
-  "trip-summary": {
+  example: {
     src: "/images/derived/hikers-checking-phone.w960.webp",
     alt: "两名重装徒步者走在阴天的高山草甸小径上",
     caption: "算完把摘要发进群，同行的人按同一份时间出发",
@@ -210,15 +210,31 @@ export function HomePage({ route, content, config }: Props) {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="home-tool-intro" aria-labelledby="home-title">
-          <div className="wrap"><h1 id="home-title">{content.h1 ?? content.title}</h1></div>
+          <div className="wrap">
+            <h1 id="home-title">{content.h1 ?? content.title}</h1>
+            {content.heroText ? <p className="home-lead">{inline(content.heroText, "hero")}</p> : null}
+            {route.lastModified ? (
+              <p className="home-updated">
+                内容更新于 <time dateTime={route.lastModified}>{route.lastModified}</time>
+              </p>
+            ) : null}
+          </div>
         </section>
         <section className="tool-zone" id="hiking-tool">
           <div className="wrap"><HikingTimeTool strings={t.routeTime} /></div>
         </section>
-        {content.sections.map((s) => (
-          <SectionRow key={s.id} s={s} />
-        ))}
-        <section className="sec sec-close-tool"><div className="wrap"><h2>{content.sections.find((s) => s.id === "closing")?.title}</h2><a className="primary" href="#hiking-tool">计算徒步时间</a></div></section>
+        {content.sections
+          .filter((s) => s.id !== "closing")
+          .map((s) => (
+            <SectionRow key={s.id} s={s} />
+          ))}
+        <section className="sec sec-close-tool" id="closing">
+          <div className="wrap">
+            <h2>{content.sections.find((s) => s.id === "closing")?.title}</h2>
+            <p>{content.sections.find((s) => s.id === "closing")?.body}</p>
+            <div className="close-tool-actions"><a className="primary" href="#hiking-tool">{content.sections.find((s) => s.id === "closing")?.ctas?.[0]?.label ?? "开始徒步时间计算"}</a><a className="text-action" href="/fangfa/">查看估算方法</a></div>
+          </div>
+        </section>
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">

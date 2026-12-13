@@ -189,9 +189,11 @@ main {
   padding-top: clamp(14px, 2.2vw, 26px);
 }
 .ht-root {
-  background: none;
-  border-radius: 0;
-  padding: 0;
+  background: var(--surface);
+  border: 1px solid var(--secondary);
+  border-radius: var(--radius);
+  padding: clamp(16px, 3vw, 26px);
+  box-shadow: 0 1px 3px rgba(24, 43, 52, 0.08);
 }
 .ht-badge {
   display: inline-flex;
@@ -1170,4 +1172,72 @@ td.is-subtotal {
     padding: 10px 6px;
     font-size: 14px;
   }
+}
+
+/* ---------- 表单字段（rt-）：边缘对页面底色 ≥3:1（WCAG 1.4.11） ---------- */
+.rt-field label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.rt-field input,
+.rt-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--secondary);
+  border-radius: 8px;
+}
+.rt-field input:hover,
+.rt-field select:hover {
+  border-color: var(--text);
+}
+.rt-field input:focus-visible,
+.rt-field select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.rt-field.has-error input,
+.rt-field.has-error select {
+  border-color: var(--bad);
+}
+.rt-field .rt-unit {
+  color: var(--secondary);
+  font-weight: 400;
+  margin-left: 4px;
+}
+.rt-field .rt-field-hint {
+  display: block;
+  color: var(--secondary);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ---------- 表格基线（未特设样式的表格，如指南页的演算表） ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+table caption {
+  text-align: left;
+  padding-bottom: 10px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+table th,
+table td {
+  border: 1px solid var(--secondary);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+table thead th,
+table tbody th {
+  background: var(--background);
+  font-weight: 700;
+}
+.guide-table-wrap tbody tr:nth-child(even) {
+  background: rgba(82, 104, 115, 0.07);
 }

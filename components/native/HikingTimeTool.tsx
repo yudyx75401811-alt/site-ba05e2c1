@@ -5,7 +5,7 @@ import { DEFAULT_ROUTE_TIME, computeRouteTime, formatClock, formatDuration, type
 import type { UiStrings } from "../../lib/ui-strings";
 
 type Strings = UiStrings["routeTime"];
-type State = "empty" | "working" | "valid" | "error";
+type State = "empty" | "working" | "ready" | "error";
 type Failure = { field: keyof RouteTimeInputs; code: string };
 type FieldProps = { id: keyof RouteTimeInputs; label: string; value: string; unit?: string; type?: "number" | "date" | "time"; min?: string; max?: string; hint?: string; error?: string; onChange: (key: keyof RouteTimeInputs, value: string) => void };
 const PRIMARY: (keyof RouteTimeInputs)[] = ["distanceKm", "ascentM", "descentM", "date", "startTime", "sunsetTime", "darkTime"];
@@ -66,7 +66,7 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
     if (!outcome.ok) { showFailure({ field: outcome.field, code: outcome.code }); return; }
     setFailure(null); setCopied(false); setCopyFailed(false); setState("working");
     if (timer.current) clearTimeout(timer.current);
-    timer.current = setTimeout(() => { setResult(outcome); setState("valid"); }, 140);
+    timer.current = setTimeout(() => { setResult(outcome); setState("ready"); }, 140);
   }
   function reset() {
     if (timer.current) clearTimeout(timer.current);
@@ -114,7 +114,7 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
       {state === "working" && <div className="rt-working" role="status"><span>{t.working}</span><progress aria-label={t.working} /></div>}
     </form>
 
-    {result && <div className="ht-result rt-result" ref={outputRef}><div className="ht-result-inner rt-result-inner" data-tool-output data-state="valid" role="region" aria-label={t.resultRegion}>
+    {result && <div className="ht-result rt-result" ref={outputRef}><div className="ht-result-inner rt-result-inner" data-tool-output data-state="ready" role="region" aria-label={t.resultRegion}>
       <div className="ht-total-block rt-total-block"><span className="ht-total-label">{t.totalLabel}</span><strong className="ht-total-value total">{formatDuration(result.totalMinutes)}</strong></div>
       <dl className="rt-breakdown">
         <div data-field="moving-min"><dt>{t.movingLabel}</dt><dd>{formatDuration(result.movingMinutes)}</dd></div>
@@ -133,7 +133,7 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
       </dl>
       <dl className="rt-pace-readout"><div data-field="pace-kmh"><dt>{t.flatPaceLabel}</dt><dd>{result.flatPaceKmh.toFixed(1)} km/h</dd></div><div><dt>{t.movingPaceLabel}</dt><dd>{result.movingPaceMinPerKm.toFixed(1)} {t.minutesPerKm}</dd></div></dl>
       {result.warnings.length > 0 && <ul className="rt-warnings">{result.warnings.map((warning) => <li key={warning}>{warning === "sunset" ? t.sunsetWarning : warning === "dark" ? t.darkWarning : t.turnaroundWarning}</li>)}</ul>}
-      <div className="ht-result-actions rt-result-actions"><button type="button" className="secondary" onClick={copySummary}>{copied ? t.copied : t.copy}</button><button type="button" className="text-action" onClick={reset}>{t.reset}</button></div>
+      <div className="ht-result-actions rt-result-actions"><button type="button" className="secondary" data-shipsite-export="text" onClick={copySummary}>{copied ? t.copied : t.copy}</button><button type="button" className="text-action" onClick={reset}>{t.reset}</button></div>
       <p className={`rt-copy-status${copyFailed ? " is-error" : ""}`} role="status" aria-live="polite">{copyFailed ? t.copyFailed : copied ? t.copied : ""}</p>
     </div></div>}
   </section>;
