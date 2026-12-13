@@ -7,6 +7,7 @@
 // config.footerGroups 与 footerNote 渲染页脚；每页第一条是跳到正文的 skip link。
 // 冻结文案（config.footerNote）一律经本站共用的渲染器 inline() 输出，不裸排。
 import { usePathname } from "next/navigation";
+import { SiteEvents } from "../SiteEvents";
 import type { SiteConfig } from "../../lib/site-config";
 import { footerRights, uiStringsFor } from "../../lib/ui-strings";
 import { inline } from "./prose";
@@ -23,7 +24,9 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
   const brand = config.nav[0] ?? { label: config.brandName, href: "/" };
   const links = config.nav.slice(1);
   return (
-    <header className="site-header">
+    <>
+      <SiteEvents />
+      <header className="site-header">
       <a className="skip-link" href="#main">
         {t.skipLink}
       </a>
@@ -47,7 +50,8 @@ export function SiteHeader({ config, currentPath }: { config: SiteConfig; curren
           ))}
         </nav>
       </div>
-    </header>
+      </header>
+    </>
   );
 }
 

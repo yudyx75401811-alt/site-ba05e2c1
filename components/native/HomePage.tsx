@@ -3,7 +3,7 @@
 // → 流程、口径、行程摘要、示例表、常见问题。
 // 各段按 content/home.json 的数组顺序渲染（站长在 Studio 里重排即跟随）。
 import type { ReactNode } from "react";
-import type { PageContent, PageSection, PageTable } from "../../lib/content";
+import type { PageContent, PageCta, PageSection, PageTable } from "../../lib/content";
 import type { Route, SiteConfig } from "../../lib/site-config";
 import { uiStringsFor } from "../../lib/ui-strings";
 import { SiteHeader, SiteFooter } from "../site/SiteChrome";
@@ -22,7 +22,7 @@ const SECTION_MEDIA: Record<
   string,
   { src: string; alt: string; caption: string; variant: "tall" | "strip" | "big" }
 > = {
-  "how-it-works": {
+  "how_it_works": {
     src: "/images/derived/plan-table-map.w480.webp",
     alt: "俯视木桌：摊开的地图、铅笔与笔记本，一人手指地图上的路线",
     caption: "出发前在桌前核对地图与路线——工具的几个输入正来自这一步",
@@ -34,7 +34,7 @@ const SECTION_MEDIA: Record<
     caption: "碎石陡坡就是下坡档位要修正的路况",
     variant: "strip",
   },
-  "trip-summary": {
+  example: {
     src: "/images/derived/hikers-checking-phone.w960.webp",
     alt: "两名重装徒步者走在阴天的高山草甸小径上",
     caption: "算完把摘要发进群，同行的人按同一份时间出发",
@@ -127,8 +127,7 @@ function ExampleTable({ table }: { table: PageTable }) {
   );
 }
 
-function SectionMedia({ id }: { id: string }) {
-  const media = SECTION_MEDIA[id];
+function SectionMedia({ id }: { id: string }) {  const media = SECTION_MEDIA[id];
   if (!media) return null;
   return (
     <figure className={`duo-media v-${media.variant}`}>
@@ -205,20 +204,47 @@ function SectionRow({ s }: { s: PageSection }) {
 
 export function HomePage({ route, content, config }: Props) {
   const t = uiStringsFor(config.language);
+  const closingSection = content.sections.find((s) => s.id === "closing");
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="home-tool-intro" aria-labelledby="home-title">
-          <div className="wrap"><h1 id="home-title">{content.h1 ?? content.title}</h1></div>
+          <div className="wrap">
+            <h1 id="home-title">{content.h1 ?? content.title}</h1>
+            {content.heroText ? <p className="home-lead">{content.heroText}</p> : null}
+            {route.lastModified ? (
+              <p className="page-updated">最后更新：<time dateTime={route.lastModified}>{route.lastModified}</time></p>
+            ) : null}
+          </div>
         </section>
         <section className="tool-zone" id="hiking-tool">
           <div className="wrap"><HikingTimeTool strings={t.routeTime} /></div>
         </section>
-        {content.sections.map((s) => (
-          <SectionRow key={s.id} s={s} />
-        ))}
-        <section className="sec sec-close-tool"><div className="wrap"><h2>{content.sections.find((s) => s.id === "closing")?.title}</h2><a className="primary" href="#hiking-tool">计算徒步时间</a></div></section>
+        {content.sections
+          .filter((s) => s.id !== "closing")
+          .map((s) => (
+            <SectionRow key={s.id} s={s} />
+          ))}
+        {closingSection ? (
+          <section className="sec sec-close-tool" id="closing">
+            <div className="wrap">
+              <div className="sec-head">
+                <h2>{closingSection.title}</h2>
+              </div>
+              {closingSection.body ? <Prose text={closingSection.body} className="sec-body" /> : null}
+              {content.ctas && content.ctas.length > 0 ? (
+                <div className="close-ctas">
+                  {content.ctas.map((c) => (
+                    <a key={c.label} className={c.primary ? "hero-cta primary" : "hero-cta"} href={c.href}>
+                      {c.label}
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </section>
+        ) : null}
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">
@@ -237,6 +263,12 @@ export function HomePage({ route, content, config }: Props) {
           </section>
         ) : null}
       </main>
+      {content.schema ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify({ ...content.schema, dateModified: route.lastModified }) }}
+        />
+      ) : null}
       <SiteFooter config={config} currentPath={route.path} />
     </>
   );

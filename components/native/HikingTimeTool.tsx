@@ -89,7 +89,7 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
   const primaryLabel = state === "working" ? t.working : missing === "distanceKm" ? t.missingDistance : missing ? t.missingRequired : t.ready;
   const nextDay = result ? result.arrivalMinutes >= 1440 : false;
 
-  return <section className="ht-root rt-root" data-tool="hiking-time" data-capability="hiking-time" data-operation="formula" data-state={state} aria-label={t.regionLabel}>
+  return <section className="ht-root rt-root" data-tool="hiking-time" data-capability="hiking-time" data-operation="formula" data-state={state === "valid" ? "done" : state === "empty" ? "idle" : state} aria-label={t.regionLabel}>
     <form className="ht-controls rt-controls" onSubmit={calculate} noValidate>
       <div className="rt-primary-grid">
         <Field id="distanceKm" label={t.distanceLabel} unit={t.distanceUnit} value={raw.distanceKm} error={errorFor("distanceKm")} onChange={change} />
@@ -101,8 +101,8 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
         <Field id="darkTime" label={t.darkLabel} type="time" value={raw.darkTime} error={errorFor("darkTime")} onChange={change} />
       </div>
       <details className="ht-fold rt-options" open={optionsOpen} onToggle={(e) => setOptionsOpen(e.currentTarget.open)}>
-        <summary>{t.options}</summary>
-        <div className="rt-options-grid">
+        <summary className="ht-fold-summary">{t.options}</summary>
+        <div className="rt-options-grid ht-fold-body">
           <Field id="pacePercent" label={t.paceLabel} unit={t.percentUnit} value={raw.pacePercent} min="1" hint={t.optionsHint} error={errorFor("pacePercent")} onChange={change} />
           <Field id="packKg" label={t.packLabel} unit={t.packUnit} value={raw.packKg} error={errorFor("packKg")} onChange={change} />
           <Field id="restMinPerHour" label={t.restLabel} unit={t.restUnit} value={raw.restMinPerHour} max="60" error={errorFor("restMinPerHour")} onChange={change} />
@@ -133,7 +133,7 @@ export function HikingTimeTool({ strings: t }: { strings: Strings }) {
       </dl>
       <dl className="rt-pace-readout"><div data-field="pace-kmh"><dt>{t.flatPaceLabel}</dt><dd>{result.flatPaceKmh.toFixed(1)} km/h</dd></div><div><dt>{t.movingPaceLabel}</dt><dd>{result.movingPaceMinPerKm.toFixed(1)} {t.minutesPerKm}</dd></div></dl>
       {result.warnings.length > 0 && <ul className="rt-warnings">{result.warnings.map((warning) => <li key={warning}>{warning === "sunset" ? t.sunsetWarning : warning === "dark" ? t.darkWarning : t.turnaroundWarning}</li>)}</ul>}
-      <div className="ht-result-actions rt-result-actions"><button type="button" className="secondary" onClick={copySummary}>{copied ? t.copied : t.copy}</button><button type="button" className="text-action" onClick={reset}>{t.reset}</button></div>
+      <div className="ht-result-actions rt-result-actions"><button type="button" className="secondary" data-shipsite-export="summary" onClick={copySummary}>{copied ? t.copied : t.copy}</button><button type="button" className="text-action" onClick={reset}>{t.reset}</button></div>
       <p className={`rt-copy-status${copyFailed ? " is-error" : ""}`} role="status" aria-live="polite">{copyFailed ? t.copyFailed : copied ? t.copied : ""}</p>
     </div></div>}
   </section>;
