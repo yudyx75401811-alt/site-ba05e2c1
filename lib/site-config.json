@@ -42,7 +42,7 @@
       "copyContractRef": "copy:0c28f5085d72f4ba834b974b1cfb2348c747d69452b9e0619b99204ffc3d75c6",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-12"
+      "lastModified": "2026-12-13"
     },
     {
       "path": "/fangfa/",
@@ -952,7 +952,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": null,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -1170,5 +1169,7 @@
       ]
     }
   ],
-  "footerNote": "本工具仅按输入估算行程时间，不保证实际抵达或安全；日落与天黑时刻请按当地资料核实。"
+  "footerNote": "本工具仅按输入估算行程时间，不保证实际抵达或安全；日落与天黑时刻请按当地资料核实。",
+  "attribution": false,
+  "googleSiteVerification": "HcNW6oNTNmM9HdB-yHqkmlteJVx1UNXe2jCJWOhkwpY"
 }
