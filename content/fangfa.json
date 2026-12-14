@@ -22,7 +22,7 @@
         },
         {
           "title": "从英制到公制",
-          "body": "3 英里约 5 公里、2000 英尺约 600 米，换算后即每 5 公里水平距离计 1 小时，每 600 米爬升加 1 小时。这一公制速率也被成文法沿用：英国《2004 年冒险活动许可条例》第 2 条界定“徒步”时，同样按每小时 5 公里步行计，条文见[英国法规原文](https://www.legislation.gov.uk/uksi/2004/1309/regulation/2/made)。"
+          "body": "3 英里约 5 公里、2000 英尺约 600 米，换算后即每 5 公里水平距离计 1 小时，每 600 米爬升加 1 小时。"
         },
         {
           "title": "定位是规划起点",
@@ -143,7 +143,7 @@
         },
         {
           "title": "需要逐段坡度时",
-          "body": "连续起伏或长陡坡的山径可结合逐段坡度模型判断，例如托布勒徒步函数把平路时速表达为坡度的函数，下坡提速也存在上限，适合分段套用，出处见[托布勒徒步函数条目](https://en.wikipedia.org/wiki/Tobler%27s_hiking_function)；几种算法的假设差异见[徒步估时方法对比](/duibi/)。"
+          "body": "连续起伏或长陡坡的山径可结合逐段坡度模型判断，几种算法的假设差异见[徒步估时方法对比](/duibi/)。"
         }
       ]
     },
@@ -214,8 +214,7 @@
         "mainEntityOfPage": "https://site.example/fangfa/",
         "citation": [
           "https://en.wikipedia.org/wiki/Naismith%27s_rule",
-          "https://www.legislation.gov.uk/uksi/2004/1309/regulation/2/made",
-          "https://en.wikipedia.org/wiki/Tobler%27s_hiking_function"
+          "https://www.legislation.gov.uk/uksi/2004/1309/regulation/2/made"
         ]
       },
       {

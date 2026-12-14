@@ -26,10 +26,14 @@ export function AboutPage({ route, content, config }: Props) {
       <SiteHeader config={config} currentPath={route.path} />
       <main id="main">
         <section className="page-head">
-          <div className="wrap">
+          <div className="wrap page-head-grid">
             <div className="page-head-copy">
               <h1>{content.h1 ?? content.title}</h1>
             </div>
+            <figure className="page-head-photo">
+              <img src={HEAD_PHOTO.src} alt={HEAD_PHOTO.alt} />
+              <figcaption>{HEAD_PHOTO.caption}</figcaption>
+            </figure>
           </div>
         </section>
         {intro ? (
@@ -39,10 +43,6 @@ export function AboutPage({ route, content, config }: Props) {
                 <h2>{intro.title}</h2>
               </div>
               <Prose text={intro.body} className="sec-body sec-lead" />
-              <figure className="page-head-photo about-photo">
-                <img src={HEAD_PHOTO.src} alt={HEAD_PHOTO.alt} />
-                <figcaption>{HEAD_PHOTO.caption}</figcaption>
-              </figure>
             </div>
           </section>
         ) : null}

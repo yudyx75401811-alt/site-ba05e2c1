@@ -12,7 +12,6 @@
   --ok: #8cc9a4;
   --edge-strong: rgba(241, 244, 236, 0.5);
   --ink-dim: rgba(241, 244, 236, 0.6);
-  --measure: 62em;
 }
 
 /* ---------- 基线 ---------- */
@@ -904,7 +903,7 @@ td.is-subtotal {
 .sec-cards {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
 .card {
