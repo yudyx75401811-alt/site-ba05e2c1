@@ -205,6 +205,7 @@ function SectionRow({ s }: { s: PageSection }) {
 
 export function HomePage({ route, content, config }: Props) {
   const t = uiStringsFor(config.language);
+  const closing = content.sections.find((s) => s.id === "closing");
   return (
     <>
       <SiteHeader config={config} currentPath={route.path} />
@@ -215,10 +216,18 @@ export function HomePage({ route, content, config }: Props) {
         <section className="tool-zone" id="hiking-tool">
           <div className="wrap"><HikingTimeTool strings={t.routeTime} /></div>
         </section>
-        {content.sections.map((s) => (
-          <SectionRow key={s.id} s={s} />
-        ))}
-        <section className="sec sec-close-tool"><div className="wrap"><h2>{content.sections.find((s) => s.id === "closing")?.title}</h2><a className="primary" href="#hiking-tool">计算徒步时间</a></div></section>
+        {content.sections
+          .filter((s) => s.id !== "closing")
+          .map((s) => (
+            <SectionRow key={s.id} s={s} />
+          ))}
+        <section className="sec sec-close-tool" id={closing?.id ?? "closing"}>
+          <div className="wrap">
+            <h2>{closing?.title}</h2>
+            {closing?.body ? <p className="sec-body">{closing.body}</p> : null}
+            <a className="primary" href="#hiking-tool">计算徒步时间</a>
+          </div>
+        </section>
         {content.faq && content.faq.length > 0 ? (
           <section className="sec" id="faq">
             <div className="wrap faq-wrap">
