@@ -221,7 +221,7 @@ export function HomePage({ route, content, config }: Props) {
           .map((s) => (
             <SectionRow key={s.id} s={s} />
           ))}
-        <section className="sec sec-close-tool">
+        <section className="sec sec-close-tool" id={closing?.id ?? "closing"}>
           <div className="wrap">
             <h2>{closing?.title}</h2>
             {closing?.body ? <p className="sec-body">{closing.body}</p> : null}
