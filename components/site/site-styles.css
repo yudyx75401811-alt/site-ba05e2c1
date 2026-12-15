@@ -7,6 +7,7 @@
 
 /* ---------- tokens 补充（状态色与常用透明度） ---------- */
 :root {
+  --measure: 46em;
   --bad: #e8927d;
   --warn: #e6b45e;
   --ok: #8cc9a4;
@@ -816,7 +817,7 @@ td.is-subtotal {
 }
 .duo {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
   gap: clamp(24px, 4vw, 56px);
   align-items: start;
 }
@@ -903,7 +904,7 @@ td.is-subtotal {
 .sec-cards {
   margin-top: 20px;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 .card {
@@ -969,6 +970,22 @@ td.is-subtotal {
 /* 指南页（/fangfa/、/duibi/）的内容表格：与其他内容表格同一套约定——
    滚动容器加单元格内边距；窄屏下 CJK 逐字换行会把列压到单字宽（33px），
    所以每列保住可读最小列宽，表格在容器内横向滚动。 */
+/* 内页统一页头：与方法/对比/行程页共用同一白底头部（与 .page-head 同一处理） */
+.guide-intro {
+  background: var(--surface);
+  padding-block: clamp(28px, 4vw, 52px);
+}
+.guide-intro h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+.guide-intro p {
+  margin: 0;
+  max-width: var(--measure);
+  color: var(--muted);
+}
+
+/* 表格段（方法页） */
 .guide-table-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
