@@ -7,7 +7,7 @@
 
 /* ---------- tokens 补充（状态色与常用透明度） ---------- */
 :root {
-  --measure: 46em;
+  --measure: 62em;
   --bad: #e8927d;
   --warn: #e6b45e;
   --ok: #8cc9a4;
@@ -983,6 +983,12 @@ td.is-subtotal {
   margin: 0;
   max-width: var(--measure);
   color: var(--muted);
+}
+/* 小节标题：与 .sec-head h2 同一标题字阶（此前无规则，
+   Tailwind preflight 让 h2 回落到正文 16px，标题与正文分不出） */
+.guide-section h2 {
+  margin: 0 0 12px;
+  font-size: clamp(22px, 2.4vw, 30px);
 }
 
 /* 表格段（方法页） */
