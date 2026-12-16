@@ -991,6 +991,28 @@ td.is-subtotal {
   font-size: clamp(22px, 2.4vw, 30px);
 }
 
+/* 要点卡组（如对比页结论的三张「下坡不是白送的时间」卡）：
+   三栏网格让每个要点一眼可扫，而不是整段连排；窄屏退化为单列。 */
+.guide-items {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 16px 0 0;
+}
+.guide-items article {
+  border: 1px solid var(--edge);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+}
+.guide-items h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+.guide-items p {
+  margin: 0;
+  color: var(--muted);
+}
+
 /* 表格段（方法页） */
 .guide-table-wrap {
   overflow-x: auto;
