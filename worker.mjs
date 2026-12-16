@@ -110,6 +110,38 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// A deploy gap can 404 a hashed stylesheet a live page still names, which
+// strips every rule off the page while the HTML keeps working. Production
+// keeps the last good copy of exactly those public hashed CSS files in the
+// edge cache and re-serves it on such a 404 (a 200 that names the same file
+// is cached for that). Preview never restores, so a broken deploy stays
+// visible. The stored copy's headers are not trusted: it comes back through
+// the same header pass as a fresh asset (security headers and the hashed
+// asset Cache-Control are reapplied below). Cache availability never blocks
+// asset delivery.
+async function retainedStyle(request, response, env, ctx) {
+  const url = new URL(request.url);
+  if (env.SHIPSITE_ENVIRONMENT !== "production" || request.method !== "GET" || url.search ||
+      request.headers.has("Authorization") || request.headers.has("Range") ||
+      !/^\/(?:_next\/static\/(?:chunks|css)|__shipsite\/static)\/(?:recipe\.)?[a-z0-9_-]{8,}\.css$/i.test(url.pathname)) return response;
+  try {
+    const cache = globalThis.caches?.default;
+    if (!cache) return response;
+    if (response.status === 404) {
+      const old = await cache.match(url.href);
+      if (old?.status === 200 && old.headers.get("X-Shipsite-Style") === "1" && /^text\/css\b/i.test(old.headers.get("Content-Type"))) return old;
+    }
+    if (ctx?.waitUntil && response.status === 200 && /^text\/css\b/i.test(response.headers.get("Content-Type")) &&
+        !response.headers.has("Set-Cookie") && !/private|no-store/i.test(response.headers.get("Cache-Control"))) {
+      const copy = new Response(response.clone().body, { headers: {
+        "Content-Type": "text/css; charset=utf-8", "Cache-Control": "public, max-age=2592000, immutable", "X-Shipsite-Style": "1",
+      } });
+      ctx.waitUntil(cache.put(url.href, copy).catch(() => {}));
+    }
+  } catch { /* Cache availability never blocks asset delivery. */ }
+  return response;
+}
+
 // ---------- 站点自己的 API（本站 D1）：联系表单与匿名事件 ----------
 // 只接 POST。GET 与其他方法落回静态层（404 页面），浏览器直接打开
 // /api/* 地址看到的是页面，不是原始 JSON。
@@ -200,7 +232,7 @@ export async function handleSiteApi(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // 站点自己的 API：只接 POST；GET 落回静态层，浏览器直接打开 /api/* 得到 404 页面。
@@ -208,7 +240,7 @@ export default {
     if (request.method === "POST" && requestPath.startsWith("/api/_site/")) {
       return handleSiteApi(request, env);
     }
-    const response = await env.ASSETS.fetch(request);
+    let response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
