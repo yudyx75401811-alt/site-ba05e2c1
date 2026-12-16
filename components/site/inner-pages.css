@@ -47,7 +47,7 @@
   font-size: 16.5px;
 }
 .duo-prose {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
 }
 .prose-col {
   min-width: 0;
@@ -62,13 +62,14 @@
 }
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
   grid-template-areas:
     "title form"
     "info form"
     "after after";
   gap: clamp(20px, 3vw, 40px) clamp(24px, 4vw, 56px);
 }
+/* 正文栏至少 45 字一行：340px 表单栏留出足够阅读宽度 */
 .contact-title {
   grid-area: title;
 }
@@ -90,7 +91,7 @@
 .contact-after {
   grid-area: after;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(24px, 4vw, 56px);
   padding-top: clamp(20px, 3vw, 32px);
 }
@@ -168,7 +169,7 @@
 }
 .doc-h1 {
   margin: 0 0 14px;
-  font-size: clamp(28px, 3vw, 38px);
+  font-size: clamp(34px, 4vw, 52px);
 }
 .doc-lead {
   color: var(--muted);
