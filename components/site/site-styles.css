@@ -8,6 +8,7 @@
 /* ---------- tokens 补充（状态色与常用透明度） ---------- */
 :root {
   --measure: 62em;
+  --measure-px: 62rem; /* 同一 62 字量宽的固定像素值：标题等大字号元素也要同一栏宽，em 会随字号放大 */
   --bad: #e8927d;
   --warn: #e6b45e;
   --ok: #8cc9a4;
@@ -991,13 +992,25 @@ td.is-subtotal {
   font-size: clamp(22px, 2.4vw, 30px);
 }
 
+/* 正文与标题各用一种量宽：正文约 62 字/行（45–75 区间内），标题取同一上限，
+   大屏下相邻各块的右缘不再互相跳动；表格等数据面仍用整栏。 */
+.guide-intro h1,
+.guide-section h2,
+.guide-prose,
+.guide-steps,
+.guide-back {
+  max-width: var(--measure-px);
+}
+
 /* 要点卡组（如对比页结论的三张「下坡不是白送的时间」卡）：
-   三栏网格让每个要点一眼可扫，而不是整段连排；窄屏退化为单列。 */
+   单列排布并限制在全站正文量宽内，卡内正文约 60 字/行；
+   此前的 240px 窄栏每行只有十几个字（/fangfa/ 参数卡），不再出现。 */
 .guide-items {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
   margin: 16px 0 0;
+  max-width: var(--measure-px);
 }
 .guide-items article {
   border: 1px solid var(--edge);

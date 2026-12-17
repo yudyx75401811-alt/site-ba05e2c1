@@ -62,7 +62,52 @@
           "title": "日落余量不能替代现场判断",
           "body": "日落不等于天黑前路段一定安全。峡谷遮阴、林内光线、复杂路况和管理方通告，都可能要求更早抵达或更保守地安排。"
         }
-      ]
+      ],
+      "table": {
+        "caption": "从日落倒推最晚出发的核对顺序",
+        "columns": [
+          "核对项",
+          "怎么取"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "日落与天黑时刻",
+              "从当地可靠来源查询（如中国天气网的日出日落查询）；工具不会自动获取日照信息"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-sunset-source",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "预计抵达时刻",
+              "出发时刻加上含休息与缓冲的总用时"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-planned-arrival",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "天黑余量",
+              "日落时刻减预计抵达时刻"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-daylight-margin",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "最晚出发时间",
+              "计划抵达截止（已留出夜路余量）减含休息与缓冲的总用时"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-latest-start",
+            "observedAt": "2026-11-28"
+          }
+        ]
+      }
     },
     {
       "id": "buffer-turnaround",
@@ -105,7 +150,107 @@
           "title": "按体能档重新校准",
           "body": "接近基准状态的人可先用公式结果核对。过去同类路线常明显慢于基准的人，应改用较慢的个人配速，并检查负重与爬升后的恢复，而不是沿用同一数字。速度较快的人也不应直接删去休息和缓冲；如有可靠经验，可用自己的实际用时比较后再调整。"
         }
-      ]
+      ],
+      "table": {
+        "caption": "算例：假设输入与算出的当天安排",
+        "columns": [
+          "项目",
+          "取值或结果",
+          "依据"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "全程水平距离",
+              "10 公里",
+              "按实际走完的全程读取（假设）"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-distance",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "累计爬升",
+              "600 米",
+              "每次上坡之和（假设）"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-ascent",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "纯行走时间",
+              "3 小时",
+              "奈史密斯公制基准（假设）"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-walking",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "休息与机动缓冲",
+              "各 30 分钟",
+              "全程合计（假设）"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-rest",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "含休息与缓冲的总用时",
+              "4 小时",
+              "3 小时＋30 分钟＋30 分钟"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-total",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "当地日落",
+              "18:00",
+              "假设值；计划最晚在日落前 1 小时走完"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-sunset",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "预计抵达",
+              "13:00",
+              "09:00 开始走，加 4 小时总用时"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-arrival",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "计划抵达截止",
+              "17:00",
+              "日落前 1 小时"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-deadline",
+            "observedAt": "2026-11-28"
+          },
+          {
+            "cells": [
+              "计划最晚出发",
+              "13:00",
+              "17:00 减 4 小时总用时"
+            ],
+            "status": "working",
+            "recordKey": "xingcheng-example-latest-start",
+            "observedAt": "2026-11-28"
+          }
+        ]
+      }
     },
     {
       "id": "try-calculator",
